@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Küche in Farbe</title>
+<meta name="claude:search" content="Interaktiver Küchenplaner mit echtem Foto: Schrank im Bild antippen, Farbe wählen, Boden und Griffe tauschen, Vorher und Nachher mit einem Regler vergleichen, Ideen würfeln, merken und als Link teilen. Dunkle Oberfläche, die sich in der gewählten Schrankfarbe einfärbt. Farbtool, Konfigurator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d2426">
+<meta name="description" content="Tipp einen Schrank an und such dir eine Farbe aus.">
+<meta property="og:title" content="Küche in Farbe"><meta property="og:description" content="Welche Farbe soll die Küche bekommen? Tipp einen Schrank an und probier es aus.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://philippstach.github.io/kueche-farbtool/"><meta property="og:image" content="https://philippstach.github.io/kueche-farbtool/bilder/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3b5bb'/%3E%3Cpath d='M16 0v32' stroke='%231d2426' stroke-width='2'/%3E%3Cpath d='M12 12v8M20 12v8' stroke='%231d2426' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Familjen;src:url(schrift/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--ton:#a3b5bb;--bg:color-mix(in oklab,var(--ton) 20%,#111516);--fl:color-mix(in oklab,var(--ton) 30%,#171c1d);--ink:#f6f7f4;--mut:#c9cfcd;--line:rgb(255 255 255/.17)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Familjen,system-ui,sans-serif;transition:background .7s;overflow:hidden}
+#app{height:100%;display:grid;grid-template-columns:min(calc((100vh - 36px)*.75),calc(100vw - 460px)) minmax(330px,470px);justify-content:center;gap:0 clamp(20px,4vw,64px);padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#buehne{position:relative;width:100%;aspect-ratio:1659/2212;align-self:center;border-radius:14px;overflow:hidden;background:#222a2b;touch-action:pan-y;user-select:none;-webkit-user-select:none;container-type:size}
+#buehne canvas,#alt{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#buehne canvas{cursor:pointer}.tag #farbbild,#schein.tag,#gem canvas.tag{filter:url(#tag)}
+#farbbild{position:absolute;inset:0}
+#schein,#alt,#griff{pointer-events:none}
+#schein{opacity:0}
+#alt,#griff,#buehne .wort{visibility:hidden}.vgl #alt,.vgl #griff,.vgl .wort{visibility:visible!important}
+#alt{clip-path:inset(0 calc(100% - var(--x)) 0 0)}#buehne{--x:50%}
+#griff{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
+#griff::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%231d2426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 16l-7 7 7 7M28 16l7 7-7 7'/%3E%3C/svg%3E")}
+.wort{position:absolute;bottom:14px;background:rgb(0 0 0/.62);padding:5px 11px;border-radius:20px;font-size:14px;pointer-events:none}
+.punkt{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;border-radius:50%;cursor:pointer}
+.punkt::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.35)}
+.punkt::after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid #fff;animation:p 2s infinite ease-out}
+@keyframes p{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+.benutzt .punkt,.vgl .punkt{opacity:0;pointer-events:none}.benutzt .punkt:focus-visible{opacity:1}
+#oben{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+.rund{width:46px;height:46px;border-radius:50%;border:0;background:rgb(16 20 21/.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.rund[aria-pressed=true]{background:#fff;color:#1d2426}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pult{display:flex;flex-direction:column;justify-content:center;gap:18px;max-height:100%}
+h1{font-size:clamp(34px,3.6vw,50px);line-height:1;margin:0;font-weight:700;letter-spacing:-.025em}
+#satz{margin:0;color:var(--mut);font-size:17px;min-height:2.7em;text-wrap:balance}
+#tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+#tabs button{flex:1;background:none;border:0;color:var(--mut);font:600 17px Familjen,system-ui,sans-serif;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0 4px}
+#tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#felder{flex:0 1 500px;overflow-y:auto;scrollbar-width:none;margin:-6px;padding:6px}
+.feld[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chips button,.btn{border:1px solid var(--line);background:none;color:var(--ink);font:500 15px Familjen,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;cursor:pointer;white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--ink);color:#1d2426;border-color:var(--ink)}
+.toepfe{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 6px}
+.toepfe button,.toepfe label{background:none;border:0;color:var(--mut);font:500 13px/1.15 Familjen,system-ui,sans-serif;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.toepfe i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22);transition:transform .2s;background-size:cover;background-position:center}
+.toepfe [aria-pressed=true]{color:var(--ink)}.toepfe [aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px;transform:scale(.92)}
+.gross{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.gross i{width:100%;height:74px;border-radius:12px}
+#eigen{position:absolute;opacity:0;width:52px;height:52px}label:has(#eigen){position:relative}label:has(#eigen:focus-visible) i{outline:3px solid var(--ink);outline-offset:3px}
+.regen{background:conic-gradient(#c65b4e,#d9a441,#7f9b63,#4f8f97,#58689e,#a5658f,#c65b4e)}
+.metall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metall button{border:1px solid var(--line);background:var(--fl);border-radius:12px;color:var(--ink);font:500 15px Familjen,system-ui,sans-serif;padding:24px 6px 14px;display:grid;gap:18px;justify-items:center;cursor:pointer}
+.metall i{width:70%;max-width:88px;height:15px;border-radius:3px;box-shadow:0 7px 8px rgb(0 0 0/.35)}
+.metall [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
+#gem div{position:relative}#gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
+#gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:6px;aspect-ratio:3/4}
+#gem .weg{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}#gem .weg svg{background:rgb(16 20 21/.75);border-radius:50%;padding:5px;width:26px;height:26px}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}
+#leer{color:var(--mut);margin:0}
+#tun{display:flex;gap:8px;flex-wrap:wrap}
+#tun .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:25px;font-size:16px;font-weight:600}
+#teilen{background:var(--ink);color:#1d2426!important}
+#toast{position:fixed;left:0;right:0;width:fit-content;margin:0 auto;bottom:max(26px,env(safe-area-inset-bottom));transform:translateY(20px);background:#fff;color:#1d2426;padding:12px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);overflow-wrap:anywhere;z-index:5}
+#toast.an{opacity:1;transform:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:860px){
+#app{display:flex;flex-direction:column;padding:0 0 env(safe-area-inset-bottom);gap:0}
+#buehne{width:100%;max-width:none;height:auto;flex:1 1 0;aspect-ratio:auto;max-height:calc(100vw*1.333);border-radius:0 0 18px 18px;align-self:stretch}
+#pult{flex:none;gap:10px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));justify-content:flex-start}
+h1{display:none}#satz{font-size:15px;line-height:1.25;min-height:2.5em;color:var(--ink)}
+#toast{bottom:auto!important;top:max(16px,env(safe-area-inset-top));max-width:calc(100vw - 150px)!important;margin-left:16px!important}
+#tabs button{font-size:16px;min-height:44px}
+#felder{flex:none;height:166px;margin:0 -16px;padding:4px 16px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.chips button{flex:none}
+#f-farbe .toepfe,#f-boden .toepfe,#gem{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px;gap:10px}
+#f-farbe .toepfe>*{flex:0 0 66px}#f-boden .toepfe>*{flex:0 0 104px}#f-boden i{height:96px}#gem>div{flex:0 0 84px}#gem{gap:10px}#gem button.v span{display:none}
+#oben{top:max(10px,env(safe-area-inset-top))}
+#tun .btn{min-height:46px;font-size:15px;padding:0 8px}
+#f-ideen h2{display:none}
+}
+@media(min-width:500px) and (max-width:860px){#buehne{width:auto;aspect-ratio:1659/2212;align-self:center;border-radius:14px;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tag" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1.035 0 0 0  0 0 1.15 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.06" exponent=".72"/><feFuncG type="gamma" amplitude="1.06" exponent=".72"/><feFuncB type="gamma" amplitude="1.06" exponent=".72"/></feComponentTransfer></filter></svg>
+<div id="app">
+<div id="buehne"><div id="farbbild"><canvas id="unten" role="img" aria-label="Küche mit der gewählten Kombination"></canvas><canvas id="neu" aria-hidden="true"></canvas><canvas id="schein" aria-hidden="true"></canvas><img id="alt" src="bilder/kueche.jpg" alt=""></div>
+<div id="griff"></div><span class="wort" style="left:14px">Vorher</span><span class="wort" style="right:14px">Nachher</span><div id="punkte"></div>
+<div id="oben"><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button></div></div>
+<div id="pult"><h1>Küche in Farbe</h1><p id="satz" aria-live="polite"></p>
+<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="ideen">Ideen</button></div>
+<div id="felder"><section class="feld" id="f-farbe"><div class="chips" id="teile"></div><div class="toepfe" id="farben"></div></section>
+<section class="feld" id="f-griffe"><div class="metall" id="griffe"></div></section>
+<section class="feld" id="f-boden"><div class="toepfe gross" id="boeden"></div></section>
+<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><h2>Gemerkt</h2><p id="leer">Noch nichts gemerkt. Tippe auf „Merken“, wenn dir eine Kombination gefällt.</p><div id="gem"></div></section></div>
+<div id="tun"><button class="btn" id="wuerfel"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg>Würfeln</button><button class="btn" id="merken"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg>Merken</button><button class="btn" id="teilen"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Teilen</button></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const META={"w": 1659, "h": 2212, "e": {"front-o1": [340, 345, 313, 471], "front-o2": [642, 340, 329, 493], "front-o3": [939, 335, 378, 517], "front-hoch": [1184, 1097, 372, 558], "front-spuele": [631, 1184, 589, 521], "front-ecke": [577, 1180, 68, 433], "front-schub": [457, 1195, 130, 564], "front-geschirr": [251, 1351, 212, 635], "front-ofen": [0, 1520, 273, 692], "front-sockel": [110, 1591, 1237, 617], "griffe-schwarz": [496, 673, 790, 909], "griffe-grau": [496, 673, 790, 909], "boden-hell": [109, 1626, 1239, 586], "boden-schiff": [109, 1626, 1239, 586], "boden-dunkel": [109, 1626, 1239, 586], "boden-fischgraet": [109, 1626, 1239, 586], "boden-beton": [109, 1626, 1239, 586], "boden-anthrazit": [109, 1626, 1239, 586], "boden-sherwood": [109, 1626, 1239, 586]}};
+const $=i=>document.getElementById(i),W=META.w,H=META.h,SEITE='https://philippstach.github.io/kueche-farbtool/';
+// Reihenfolge von FARBEN, TEILE, GRIFFE und BOEDEN steckt in geteilten Links: Neues nur hinten anhängen.
+const FARBEN=[['original','Wie jetzt',null],['weiss','Warmes Weiß','#f3ecda'],['taube','Taubenblau','#a3b5bb'],['nacht','Nachtblau','#38485c'],['salbei','Salbei','#a5af97'],['wald','Dunkelgrün','#40554a'],['kaschmir','Kaschmir','#cdbfac'],['terra','Terrakotta','#b9785a'],['hellgrau','Hellgrau','#bfc2c1'],['anthrazit','Anthrazit','#4a4e52'],['senf','Senfgelb','#c99f45'],['rose','Altrosa','#c9a49b']];
+const TEILE=[['o1','Oben links'],['o2','Oben Mitte'],['o3','Oben rechts'],['ofen','Unter dem Ofen'],['geschirr','Geschirrspüler'],['schub','Schubladen'],['ecke','Eckblende'],['spuele','Spülenschrank'],['hoch','Hoher Schrank'],['sockel','Sockelleiste']];
+const OBEN=['o1','o2','o3'],UNTEN=['ofen','geschirr','schub','ecke','spuele','hoch'];
+const GRUPPEN=[['Alle unten',UNTEN],['Alle oben',OBEN],['Alles',[...OBEN,...UNTEN]]];
+const GRIFFE=[['silber','Silber','linear-gradient(#f4f4f2,#a9aaa8 45%,#d9dad8 55%,#80817f)'],['schwarz','Schwarz','linear-gradient(#4a4745,#1b1918 45%,#2b2927 55%,#0c0b0b)'],['grau','Grau','linear-gradient(#9a9793,#615e5b 45%,#7d7a76 55%,#46443f)']];
+const BOEDEN=[['alt','Alter Boden'],['sherwood','Sherwood blond'],['hell','Helle Eiche'],['schiff','Schiffsboden'],['fischgraet','Fischgrät'],['dunkel','Dunkles Holz'],['beton','Beton hell'],['anthrazit','Fliesen anthrazit']];
+const mach=(u,o,b,g,mehr={})=>{const f={};UNTEN.forEach(t=>f[t]=u);OBEN.forEach(t=>f[t]=o);f.sockel='original';Object.assign(f,mehr);return{f,b,g}};
+const VOR=[['Taubenblau',mach('taube','weiss','sherwood','schwarz')],['Salbei',mach('salbei','weiss','sherwood','schwarz')],['Dunkelgrün',mach('wald','weiss','fischgraet','silber')],['Nachtblau',mach('nacht','weiss','sherwood','silber')],['Kaschmir rundum',mach('kaschmir','kaschmir','sherwood','schwarz')],['Terrakotta',mach('terra','weiss','hell','schwarz')],['So ist es heute',mach('original','original','alt','silber')]];
+const PAARE=[['taube','weiss'],['nacht','weiss'],['salbei','weiss'],['wald','weiss'],['wald','kaschmir'],['wald','salbei'],['nacht','taube'],['terra','weiss'],['terra','rose'],['kaschmir','weiss'],['anthrazit','weiss'],['anthrazit','senf'],['anthrazit','hellgrau'],['senf','weiss'],['rose','weiss'],['nacht','rose'],['salbei','salbei'],['taube','taube']];
+const kopie=x=>JSON.parse(JSON.stringify(x)),name=(l,k)=>l.find(x=>x[0]===k)?.[1]??'Eigene Farbe',zahl=(l,k)=>l.findIndex(x=>x[0]===k),wahl=l=>l[Math.floor(Math.random()*l.length)];
+const gueltig=z=>{try{return TEILE.every(([t])=>FARBEN.some(f=>f[0]===z.f[t])||/^#[0-9a-f]{6}$/i.test(z.f[t]))&&BOEDEN.some(b=>b[0]===z.b)&&GRIFFE.some(g=>g[0]===z.g)}catch{return false}};
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},schreib=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const code=z=>'k-'+TEILE.map(([t])=>z.f[t][0]==='#'?'x'+z.f[t].slice(1).toLowerCase():zahl(FARBEN,z.f[t]).toString(36)).join('')+'-'+zahl(BOEDEN,z.b).toString(36)+'-'+zahl(GRIFFE,z.g).toString(36);
+const ausCode=h=>{const m=/^#?k-((?:x[0-9a-f]{6}|[0-9a-w]){10})-([0-9a-z])-([0-9a-z])$/.exec(h||'');if(!m)return null;const f={};m[1].match(/x[0-9a-f]{6}|[0-9a-w]/g).forEach((c,i)=>f[TEILE[i][0]]=c[0]==='x'?'#'+c.slice(1):FARBEN[parseInt(c,36)]?.[0]);const z={f,b:BOEDEN[parseInt(m[2],36)]?.[0],g:GRIFFE[parseInt(m[3],36)]?.[0]};return gueltig(z)?z:null};
+let z=ausCode(location.hash)||lies('kueche-stand',null);if(!gueltig(z))z=kopie(VOR[0][1]);
+let gemerkt=lies('kueche-varianten',[]);gemerkt=Array.isArray(gemerkt)?gemerkt.filter(gueltig):[];
+let auswahl=[...UNTEN],alt=[],tag=false,vgl=false,tab='farbe',gezeigt=null,anim=null,lauf=0;
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+const bilder={},lade=n=>bilder[n]??=new Promise((ok,nein)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{delete bilder[n];nein(Error(n))};i.src='bilder/'+n});
+const hex=k=>k[0]==='#'?k:FARBEN.find(f=>f[0]===k)[2]??'#eeece4';
+// Die weiße Front im Foto dient als Licht: Zielfarbe geteilt durch das alte Frontweiß, dann multipliziert
+const WEISS=[238,236,228],ton=k=>'rgb('+[1,3,5].map((p,i)=>Math.min(255,Math.round(parseInt(hex(k).slice(p,p+2),16)/WEISS[i]*255)))+')';
+const hilf=document.createElement('canvas');
+const maske=(im,b,h,farbe)=>{hilf.width=b;hilf.height=h;const y=hilf.getContext('2d');y.drawImage(im,0,0);y.globalCompositeOperation='source-in';y.fillStyle=farbe;y.fillRect(0,0,b,h);return hilf};
+async function male(cv,s,breite=W){
+  const teile=TEILE.filter(([t])=>s.f[t]!=='original').map(([t])=>t);
+  const namen=['kueche.jpg',...teile.map(t=>`front-${t}.webp`),...(s.b!=='alt'?[`boden-${s.b}.webp`]:[]),...(s.g!=='silber'?[`griffe-${s.g}.webp`]:[])];
+  const im=Object.fromEntries((await Promise.all(namen.map(lade))).map((b,i)=>[namen[i],b]));
+  return()=>{const m=breite/W;cv.width=breite;cv.height=Math.round(H*m);const x=cv.getContext('2d');x.scale(m,m);x.drawImage(im['kueche.jpg'],0,0,W,H);
+    const n='boden-'+s.b,g='griffe-'+s.g;if(s.b!=='alt')x.drawImage(im[n+'.webp'],...META.e[n]);
+    x.globalCompositeOperation='multiply';for(const t of teile){const[l,o,b,h]=META.e['front-'+t];x.drawImage(maske(im[`front-${t}.webp`],b,h,ton(s.f[t])),l,o)}
+    x.globalCompositeOperation='source-over';if(s.g!=='silber')x.drawImage(im[g+'.webp'],...META.e[g])}}
+// Ausschnitt des Bildes auf der Bühne (object-fit: cover)
+const lage=()=>{const r=$('buehne').getBoundingClientRect(),m=Math.max(r.width/W,r.height/H);return{r,m,x:(r.width-W*m)/2,y:(r.height-H*m)/2}};
+const mitte=k=>{const[l,o,b,h]=META.e[k];return[l+b/2,o+h/2]};
+function fertig(){if(!anim)return;const a=anim;anim=null;a.cancel();const u=$('unten'),n=$('neu');u.width=n.width;u.height=n.height;u.getContext('2d').drawImage(n,0,0);n.style.visibility='hidden'}
+async function bild(punkt,sofort){const n=++lauf;try{const f=await male(sofort||!gezeigt?$('unten'):$('neu'),z);if(n!==lauf)return;
+    fertig();f();if(sofort||!gezeigt||ruhig.matches){if(gezeigt&&!sofort){anim={cancel(){}};fertig()}$('neu').style.visibility='hidden';gezeigt=z;return}
+    gezeigt=z;const{r,m,x,y}=lage(),[a,b]=punkt||[W/2,H*.55],px=a*m+x,py=b*m+y,R=Math.hypot(r.width,r.height);
+    $('neu').style.visibility='visible';const w=anim=$('neu').animate([{clipPath:`circle(0px at ${px}px ${py}px)`},{clipPath:`circle(${R}px at ${px}px ${py}px)`}],{duration:750,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});w.onfinish=()=>{if(anim===w)fertig()};
+  }catch(e){if(n===lauf)toast('Ein Bild konnte nicht geladen werden. Bitte noch mal versuchen.')}}
+async function leuchte(){if(ruhig.matches)return;const s=[...auswahl];try{const im=await Promise.all(s.map(t=>lade(`front-${t}.webp`)));const c=$('schein');c.width=W/2;c.height=H/2;const x=c.getContext('2d');x.scale(.5,.5);
+  s.forEach((t,i)=>{const[l,o,b,h]=META.e['front-'+t];x.drawImage(maske(im[i],b,h,'#fff'),l,o)});c.animate([{opacity:.55},{opacity:0}],{duration:650,easing:'ease-out'})}catch{}}
+const gleich=(a,b)=>code(a)===code(b);
+const eine=l=>{const n=[...new Set(l.map(t=>name(FARBEN,z.f[t])))];return n.length>2?'bunt gemischt':n.join(' und ')};
+const gruppe=()=>GRUPPEN.find(g=>g[1].length===auswahl.length&&g[1].every(t=>auswahl.includes(t)))?.[0];
+let toastZeit;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('an');clearTimeout(toastZeit);toastZeit=setTimeout(()=>$('toast').classList.remove('an'),2600)};
+function zeichne(){
+  const setze=(id,h)=>{const e=$(id),s=e.scrollLeft;e.innerHTML=h;e.scrollLeft=s};
+  document.documentElement.style.setProperty('--ton',hex(z.f.spuele));
+  $('satz').textContent=`Unten ${eine(UNTEN)}, oben ${eine(OBEN)}, ${name(BOEDEN,z.b)}, Griffe ${name(GRIFFE,z.g)}`;
+  document.querySelectorAll('#tabs button').forEach(b=>{const an=b.dataset.t===tab;b.setAttribute('aria-selected',an);$('f-'+b.dataset.t).hidden=!an});
+  const alle=[...GRUPPEN,...TEILE.map(([t,n])=>[n,[t]])];
+  setze('teile',alle.map(([n,t],i)=>`<button data-k="${i}" aria-pressed="${t.length===auswahl.length&&t.every(x=>auswahl.includes(x))}">${n}</button>`).join(''));
+  const e=z.f[auswahl[0]],eig=e[0]==='#';
+  if(document.activeElement?.id!=='eigen')setze('farben',FARBEN.map(([k,n],i)=>`<button data-k="${i}" aria-pressed="${auswahl.every(t=>z.f[t]===k)}"><i style="background:${hex(k)}"></i>${n}</button>`).join('')+`<label aria-pressed="${eig}"><input type="color" id="eigen" value="${eig?e:'#7d97a3'}"><i class="regen"></i>Eigene Farbe</label>`);
+  setze('griffe',GRIFFE.map(([k,n,v],i)=>`<button data-k="${i}" aria-pressed="${k===z.g}"><i style="background:${v}"></i>${n}</button>`).join(''));
+  setze('boeden',BOEDEN.map(([k,n],i)=>`<button data-k="${i}" aria-pressed="${k===z.b}"><i style="background-image:url(bilder/muster-${k}.jpg)"></i>${n}</button>`).join(''));
+  setze('vor',VOR.map(([n,v],i)=>`<button data-k="${i}" aria-pressed="${gleich(v,z)}">${n}</button>`).join(''));
+  $('b-rueck').hidden=!alt.length;$('b-rueck').style.display=alt.length?'':'none';
+  $('b-tag').setAttribute('aria-pressed',tag);$('b-vgl').setAttribute('aria-pressed',vgl);$('buehne').classList.toggle('tag',tag);$('buehne').classList.toggle('vgl',vgl);
+  schreib('kueche-stand',z)}
+const behalte=f=>{const a=document.activeElement,p=a?.parentElement?.id,k=a?.dataset?.k;f();if(p&&k)$(p)?.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+const benutzt=()=>$('buehne').classList.add('benutzt');
+const aendere=(f,punkt)=>{const v=kopie(z);z=kopie(z);f();if(gleich(v,z))return;alt.push(v);if(alt.length>50)alt.shift();benutzt();behalte(zeichne);bild(punkt)};
+const klick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)f(+b.dataset.k)});
+const ort=()=>auswahl.length===1?mitte('front-'+auswahl[0]):gruppe()==='Alle oben'?mitte('front-o2'):mitte('front-spuele');
+klick('teile',i=>{auswahl=[...(i<GRUPPEN.length?GRUPPEN[i][1]:[TEILE[i-GRUPPEN.length][0]])];benutzt();behalte(zeichne);leuchte()});
+klick('farben',i=>aendere(()=>auswahl.forEach(t=>z.f[t]=FARBEN[i][0]),ort()));
+klick('griffe',i=>aendere(()=>z.g=GRIFFE[i][0],mitte('front-schub')));
+klick('boeden',i=>aendere(()=>z.b=BOEDEN[i][0],[560,1900]));
+klick('vor',i=>aendere(()=>z=kopie(VOR[i][1])));
+let farbStart=null;
+$('farben').addEventListener('input',e=>{if(e.target.id!=='eigen')return;farbStart??=kopie(z);z=kopie(z);auswahl.forEach(t=>z.f[t]=e.target.value);benutzt();zeichne();bild(null,true)});
+$('farben').addEventListener('change',()=>{if(farbStart){alt.push(farbStart);farbStart=null;document.activeElement?.blur();zeichne()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();if(tab==='ideen')liste()}});
+$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...$('tabs').children],n=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];n.focus();n.click()});
+$('b-rueck').onclick=()=>{if(alt.length){z=alt.pop();zeichne();bild()}};
+$('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')liste();toast(tag?'Tageslicht, angenähert':'Abendlicht wie auf dem Foto')};
+$('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('buehne').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
+$('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0])}while(gleich(n,z));aendere(()=>z=n,[W*(.2+Math.random()*.6),H*(.3+Math.random()*.4)])};
+$('merken').onclick=()=>{if(gemerkt.some(g=>gleich(g,z)))return toast('Hast du schon gemerkt');gemerkt.unshift(kopie(z));schreib('kueche-varianten',gemerkt);toast('Gemerkt, zu finden unter Ideen');liste()};
+$('teilen').onclick=async()=>{const u=(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Küche in Farbe',text:'Wie findest du die Küche so?',url:u});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);toast('Link mit deiner Kombination kopiert')}catch{toast(u)}};
+async function liste(){$('leer').hidden=gemerkt.length>0;
+  $('gem').innerHTML=gemerkt.map((s,i)=>{const u=name(FARBEN,s.f.spuele),o=name(FARBEN,s.f.o2);return`<div><button class="v" data-k="${i}" aria-label="Variante ${i+1} öffnen: unten ${u}, oben ${o}, ${name(BOEDEN,s.b)}"><canvas class="${tag?'tag':''}"></canvas><span>${u}, ${o}, ${name(BOEDEN,s.b)}</span></button><button class="weg" data-w="${i}" aria-label="Variante ${i+1} entfernen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('');
+  for(const[i,c]of[...$('gem').querySelectorAll('canvas')].entries())try{(await male(c,gemerkt[i],300))()}catch{}}
+$('gem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){gemerkt.splice(+b.dataset.w,1);schreib('kueche-varianten',gemerkt);liste()}else aendere(()=>z=kopie(gemerkt[+b.dataset.k]))});
+// Antippen im Bild, Regler ziehen
+let zieht=false;const zieh=e=>{const r=$('buehne').getBoundingClientRect();$('buehne').style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
+$('buehne').addEventListener('pointerdown',e=>{if(vgl&&!e.target.closest('button')){zieht=true;$('buehne').setPointerCapture(e.pointerId);zieh(e)}});
+$('buehne').addEventListener('pointermove',e=>{if(zieht)zieh(e)});for(const n of['pointerup','pointercancel'])$('buehne').addEventListener(n,()=>zieht=false);
+const p1=document.createElement('canvas');p1.width=p1.height=1;const pg=p1.getContext('2d',{willReadFrequently:true});
+const trifft=async(k,datei,x,y)=>{const[l,o,b,h]=META.e[k];if(x<l||y<o||x>=l+b||y>=o+h)return false;const i=await lade(datei);pg.clearRect(0,0,1,1);pg.drawImage(i,l-x,o-y);return pg.getImageData(0,0,1,1).data[3]>90};
+const oeffne=(t,s)=>{tab=t;if(s)auswahl=[s];benutzt();zeichne();if(s)leuchte();const b=$('teile').querySelector('[aria-pressed=true]');if(t==='farbe'&&b){const c=$('teile');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}};
+$('farbbild').addEventListener('click',async e=>{if(vgl)return;const{r,m,x:ox,y:oy}=lage(),x=(e.clientX-r.left-ox)/m,y=(e.clientY-r.top-oy)/m;
+  try{if(await trifft('griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
+  for(const[t]of TEILE)if(await trifft('front-'+t,`front-${t}.webp`,x,y))return oeffne('farbe',t);
+  if(await trifft('boden-sherwood','boden-sherwood.webp',x,y))return oeffne('boden')}catch{}});
+const PUNKTE=[['o2',[800,560]],['spuele',[770,1450]],['hoch',[1400,1330]],['schub',[520,1430]],['boden',[600,1900]]];
+$('punkte').innerHTML=PUNKTE.map(([t],i)=>`<button class="punkt" data-k="${i}" aria-label="${t==='boden'?'Boden':name(TEILE,t)} ändern"></button>`).join('');
+klick('punkte',i=>PUNKTE[i][0]==='boden'?oeffne('boden'):oeffne('farbe',PUNKTE[i][0]));
+const setzePunkte=()=>{const{m,x,y}=lage();[...$('punkte').children].forEach((b,i)=>{b.style.left=PUNKTE[i][1][0]*m+x+'px';b.style.top=PUNKTE[i][1][1]*m+y+'px'})};
+const ro=new ResizeObserver(setzePunkte);ro.observe($('buehne'));
+addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n)aendere(()=>z=n)});
+zeichne();bild();liste();
+// Übrige Bilder leise vorladen, damit der erste Wechsel sofort kommt
+setTimeout(()=>Object.keys(META.e).forEach(k=>lade(k+'.webp').catch(()=>{})),1200);
+}
+</script></body></html>
