@@ -203,7 +203,7 @@ const wo=k=>{let t=TEILE.map(x=>x[0]).filter(t=>z.f[t]===k);const r=[];for(const
 const griffPreis=g=>g[7]?euro(g[5])+' je Stück':euro(g[5])+' je Dose';
 const shop=(u,n)=>`<a class="shop" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${n} im Shop öffnen">Zum Shop</a>`;
 function artikel(){let n,d,u;
-  if(tab==='farbe'){const k=z.f[auswahl[0]];if(!auswahl.every(t=>z.f[t]===k)){n='Verschiedene Farben';d='Alle Töne stehen unter Einkauf'}else if(k==='original'){n='Front bleibt, wie sie ist';d='Such dir unten einen Ton aus'}else{n=name(FARBEN,k);d='Lack 1 l, '+euro(LACK.preis);u=lackLink(k)}}
+  if(tab==='farbe'){const k=z.f[auswahl[0]];if(!auswahl.every(t=>z.f[t]===k)){n='Verschiedene Farben';d='Alle Töne stehen unter Kosten'}else if(k==='original'){n='Front bleibt, wie sie ist';d='Such dir unten einen Ton aus'}else{n=name(FARBEN,k);d='Lack 1 l, '+euro(LACK.preis);u=lackLink(k)}}
   if(tab==='griffe'){const g=GRIFFE.find(g=>g[0]===z.g);n=g[1];d=g[4]+(g[5]?', '+griffPreis(g):'');u=g[6]}
   if(tab==='spuele'){const s=SPUELEN.find(x=>x[0]===z.s),h=HAEHNE.find(x=>x[0]===z.h),x=zuletzt==='h'?h:s;n=x[1];d=x[2]+(x[3]?', '+euro(x[3]):'');u=x[4]}
   if(tab==='boden'){const b=BOEDEN.find(b=>b[0]===z.b);n=b[1];d=b[2]+(b[3]?', '+euro(b[3])+'/m²':'');u=b[4]}
