@@ -216,7 +216,7 @@ function liste_(){const l=[],farben=[...new Set(TEILE.map(([t])=>z.f[t]))].filte
     if(!i)l.push([hex(k),SET.name+' in '+name(FARBEN,k),text+'. Lack '+SET.text,SET.preis+(dosen-1)*LACK.preis,SET.link]);
     else l.push([hex(k),name(FARBEN,k),`${dosen} l Alles-Streichen-Lack für ${text}`,dosen*LACK.preis,lackLink(k)])});
   const b=BOEDEN.find(b=>b[0]===z.b),g=GRIFFE.find(g=>g[0]===z.g),s=SPUELEN.find(x=>x[0]===z.s),h=HAEHNE.find(x=>x[0]===z.h);
-  if(b[3])l.push([`url(bilder/muster-${b[0]}.jpg)`,'PVC-Boden '+b[1],`${zahlDe(laenge)} m von der ${ROLLE} m breiten Rolle, ${zahlDe(laenge*ROLLE)} m² zu ${euro(b[3])}`,laenge*ROLLE*b[3],b[4],'laenge']);
+  if(b[3])l.push([`url(bilder/muster-${b[0]}.jpg)`,'PVC-Boden '+b[1],`Geschätzt: ${zahlDe(laenge)} m von der ${ROLLE} m breiten Rolle, ${zahlDe(laenge*ROLLE)} m² zu ${euro(b[3])}, mit Zugabe zum Zuschneiden`,laenge*ROLLE*b[3],b[4],'laenge']);
   if(g[5])l.push([g[2],'Griffe: '+g[1],g[4]+(g[7]?`, ${STUECK} Stück zu ${euro(g[5])}`:''),g[7]?STUECK*g[5]:g[5],g[6]]);
   if(g[5]&&!g[7])l.push(['#a7a9a8',GRUND.name,GRUND.text,GRUND.preis,GRUND.link]);
   for(const[a,x]of[['Spüle: ',s],['Wasserhahn: ',h]])if(x[3])l.push([x[5],a+x[1],x[2],x[3],x[4]]);
@@ -225,7 +225,7 @@ function liste_(){const l=[],farben=[...new Set(TEILE.map(([t])=>z.f[t]))].filte
 function korb(){const l=liste_(),summe=l.reduce((s,x)=>s+(x[3]||0),0),offen=l.some(x=>x[3]===null),kurz=Math.round(summe).toLocaleString('de-DE')+'\u00a0€';
   $('summe').querySelector('b').textContent=kurz;document.querySelector('#tabs .kurz').textContent=kurz;document.querySelector('#tabs [data-t=einkauf]').setAttribute('aria-label','Materialkosten, etwa '+kurz);
   $('gesamt').innerHTML=`<div>Material zusammen<small>${offen?'ein Preis fehlt noch, ':''}ohne Versand und Handwerker</small></div><b>${euro(summe)}</b>`;
-  $('korb').innerHTML=l.map(([f,n,d,p,u,x])=>`<li><i style="background:${f};background-size:cover"></i><div>${n}<small>${d}</small>${x?`<span class="stell"><button data-l="-1" aria-label="Boden 10 cm kürzer">−</button>Länge ${laenge.toFixed(1).replace('.',',')} m<button data-l="1" aria-label="Boden 10 cm länger">+</button></span><small>Länge aus den Fotos geschätzt, bitte nachmessen</small>`:''}<b>${p===null?'Preis folgt':euro(p)}</b></div>${u?shop(u,n):''}</li>`).join('')||'<li>Alles bleibt, wie es ist. Das kostet nichts.</li>';
+  $('korb').innerHTML=l.map(([f,n,d,p,u,x])=>`<li><i style="background:${f};background-size:cover"></i><div>${n}<small>${d}</small>${x?`<span class="stell"><button data-l="-1" aria-label="Boden 10 cm kürzer">−</button>Länge ${laenge.toFixed(1).replace('.',',')} m<button data-l="1" aria-label="Boden 10 cm länger">+</button></span><small>vor dem Kauf nachmessen</small>`:''}<b>${p===null?'Preis folgt':euro(p)}</b></div>${u?shop(u,n):''}</li>`).join('')||'<li>Alles bleibt, wie es ist. Das kostet nichts.</li>';
   $('hinweis').textContent=`Preise vom ${STAND}. Flächen sind aus den Fotos gemessen und aufgerundet. Farben und Böden sind am Bildschirm nur angenähert.`}
 function zeichne(){
   const setze=(id,h)=>{const e=$(id),s=e.scrollLeft;e.innerHTML=h;e.scrollLeft=s};

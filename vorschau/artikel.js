@@ -24,7 +24,7 @@ const GRUND={name:'Metallgrundierung für die Griffe',text:'Maston Haftgrund Spr
 const SILIKON={name:'Silikon für die Spüle',text:'Soudal Küche und Bad, transparent, 300 ml',preis:13.45,link:'https://www.hornbach.de/p/soudal-kueche-bad-silikon-transparent-300-ml/8271078/'};
 
 // Böden: Schlüssel, Name, Hinweis, Preis je m², Link. Die Rollen sind 2 m breit, bezahlt wird die ganze Breite.
-const ROLLE=2,LAENGE=2.6; // Länge in Metern, aus den Fotos geschätzt, bis Philipp nachmisst
+const ROLLE=2,LAENGE=3.2; // Länge in Metern: Philipp schätzt 1,60 x 3 m, dazu 20 cm zum Zuschneiden
 const BOEDEN=[['alt','Alter Boden','bleibt, wie er ist'],
 ['sherwood','Togo Sherwood blond','Dielen 25 x 133 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-togo-holzdielenoptik-sherwood-blond-fb2013-dielen-25x133-cm-200-cm-breit-meterware/10478777/'],
 ['helsinki','Helsinki beige','Dielen 16,6 x 100 cm, 2 m breit',8.95,'https://www.hornbach.de/p/pvc-boden-helsinki-holzdielenoptik-beige-fb536-dielen-16-6x100-cm-200-cm-breit-meterware/10557810/'],
