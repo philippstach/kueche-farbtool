@@ -55,9 +55,8 @@ h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;lette
 .gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
 .gem div{position:relative}.gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
 .gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:6px;aspect-ratio:3/4}
-.gem .weg{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.gem .weg svg{background:rgb(16 20 21/.75);border-radius:50%;padding:5px;width:26px;height:26px}
+
 h2{font-size:16px;font-weight:600;margin:0 0 10px}
-#leer{color:var(--mut);margin:0}
 #artikel{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:5px 6px 5px 14px;border-radius:14px;background:var(--fl);font-size:15px;line-height:1.2}
 #artikel small{display:block;color:var(--mut);font-size:13px}#artikel[hidden]{display:none}
 .shop{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;background:var(--ink);color:#1d2426;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -67,6 +66,8 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #leiste .rund{flex:0 1 46px;min-width:0}#leiste{flex:none;display:flex;gap:4px;align-items:center;justify-content:space-between}
 #tun{display:contents}#tun .btn{flex:0 1 46px;width:46px;min-width:0;height:46px;padding:0;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600}
 #tun span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:560px) and (min-height:600px){#teilen{flex:1 1 0!important}#wuerfel{flex:1 1 0!important}}
+@media(min-width:360px){#teilen{flex:0 0 auto;width:auto!important;padding:0 14px!important}#teilen span{position:static;width:auto;height:auto;clip-path:none}}
 #teilen{background:var(--ink);color:#1d2426!important}
 #toast{position:fixed;left:0;right:0;width:fit-content;margin:0 auto;bottom:max(26px,env(safe-area-inset-bottom));transform:translateY(20px);background:#fff;color:#1d2426;padding:12px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);overflow-wrap:anywhere;z-index:5}
 #toast.an{opacity:1;transform:none}
@@ -84,7 +85,6 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 @media(min-width:900px) and (min-height:600px) and (min-aspect-ratio:1/1){
 #pult{gap:14px}#pult h1{display:block}#satz{-webkit-line-clamp:3;font-size:16px;color:var(--mut)}#tabs button{font-size:16px}
 }
-.ab{margin-top:18px}
 #kopf{display:flex;gap:12px;align-items:center;justify-content:space-between}#satz{flex:1}
 #summe{flex:none;border:1px solid var(--line);background:var(--fl);color:var(--ink);border-radius:14px;min-height:46px;padding:4px 14px;font:inherit;line-height:1.1;text-align:right;cursor:pointer}#summe small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}#summe b,#gesamt b{font-size:20px;font-variant-numeric:tabular-nums}
 .kurz{display:none}@media(max-height:739px){#kopf{display:none}.kurz{display:inline;font-variant-numeric:tabular-nums;white-space:nowrap}.lang{display:none}}
@@ -107,17 +107,17 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <section class="feld" id="f-griffe"><div class="metall" id="griffe"></div></section>
 <section class="feld" id="f-boden"><div class="toepfe breit" id="boeden"></div></section>
 <section class="feld" id="f-spuele"><h2>Spüle</h2><div class="metall" id="spuelen"></div><h2 class="ab">Wasserhahn</h2><div class="metall" id="haehne"></div></section>
-<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><div id="v-block"><h2>Vorlagen</h2><div class="gem" id="vorlagen"></div></div><h2 class="ab">Gemerkt</h2><p id="leer">Noch nichts gemerkt. Tippe auf das Herz, wenn dir eine Kombination gefällt.</p><div class="gem" id="gem"></div></section>
+<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><div id="v-block"><h2>Vorlagen</h2><div class="gem" id="vorlagen"></div></div></section>
 <section class="feld" id="f-einkauf"><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
 <div id="artikel"></div>
-<div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos öffnen und zoomen" title="Fotos öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="merken" title="Merken"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg><span>Merken</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
+<div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos öffnen und zoomen" title="Fotos öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
 </div>
 <div id="lupe" role="dialog" aria-modal="true" aria-label="Foto groß" hidden><div id="l-feld"><canvas id="l-bild" role="img"></canvas></div>
 <div id="l-oben"><div class="chips" id="l-wahl"></div><button class="rund" id="l-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="l-unten"><button class="rund" id="l-minus" aria-label="Verkleinern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="l-stufe" aria-live="polite">100 %</span><button class="rund" id="l-plus" aria-label="Vergrößern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
 <dialog id="schick" aria-labelledby="s-titel"><form method="dialog"><h2 id="s-titel">Deine Küche teilen</h2><p>Mit deinem Namen kommt deine Idee als Vorlage auf diese Seite, sobald Philipp sie eingetragen hat. Schick ihm dafür den Link.</p><label for="s-name">Dein Name</label><input id="s-name" maxlength="24" autocomplete="given-name" placeholder="z. B. Anna"><div class="reihe"><button type="button" class="btn voll" id="s-teilen">An Philipp schicken</button><button type="button" class="btn" id="s-wa">WhatsApp</button><button type="button" class="btn" id="s-mail">Mail</button><button type="button" class="btn" id="s-kopie">Link kopieren</button></div><button class="rund" id="s-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
 <div id="toast" role="status"></div>
-<script src="artikel.js"></script>
+<script src="artikel.js?v=5"></script>
 <script>
 {
 // Fotos: je Ansicht Ordner, Größe, Lage der Ebenen. Alle Ansichten sind immer gleichzeitig zu sehen.
@@ -145,7 +145,6 @@ const ausCode=h=>{const m=/^#?p-([0-9a-z]{11})-([0-9a-z])-([0-9a-z])(?:-([0-9a-z
 const von=()=>{try{return decodeURIComponent(/&von=([^&]*)/.exec(location.hash)?.[1]||'').slice(0,24)}catch{return''}};
 const ganz=z=>z&&{s:'alt',h:'alt',...z};
 let z=ausCode(location.hash)||ganz(lies('kueche4-stand',null));if(!gueltig(z))z=kopie(VOR[0][1]);
-let gemerkt=lies('kueche4-varianten',[]);gemerkt=Array.isArray(gemerkt)?gemerkt.map(ganz).filter(gueltig):[];
 let auswahl=[...UNTEN],alt=[],tag=false,vgl=false,tab='farbe',gezeigt=false,laufend=[],lauf=0;
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 const bilder={},lade=n=>bilder[n]??=new Promise((ok,nein)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{delete bilder[n];nein(Error(n))};i.src=n});
@@ -283,13 +282,12 @@ for(const n of['pointerup','pointercancel'])lF.addEventListener(n,e=>{if(!finger
   if(lS<=1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&t-lStart[2]<600)return lZeig(lNr+(dx<0?1:-1));
   if(lWeg<8){if(t-lTipp<320){lTipp=0;lZoom(lS>1.05?1:2.8,e.clientX,e.clientY)}else lTipp=t}});
 addEventListener('keydown',e=>{if(!lOffen())return;const f={Escape:()=>history.back(),ArrowRight:()=>lZeig(lNr+1),ArrowLeft:()=>lZeig(lNr-1),'+':()=>lZoom(lS*1.6),'-':()=>lZoom(lS/1.6),0:()=>lZoom(1)}[e.key];if(f){e.preventDefault();f()}});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(tab==='ideen'){liste();zeigVorlagen()}}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(tab==='ideen')zeigVorlagen()}});
 $('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...$('tabs').children],n=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];n.focus();n.click()});
 $('b-rueck').onclick=()=>{if(alt.length){z=alt.pop();zeichne();bild()}};
-$('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')liste();toast(tag?'Tageslicht, angenähert':'Licht wie auf dem Foto')};
+$('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')zeigVorlagen();toast(tag?'Tageslicht, angenähert':'Licht wie auf dem Foto')};
 $('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('fotos').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
 $('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0])}while(gleich(n,z));aendere(()=>z=n,wahl(['front-o2','front-spuele','boden']))};
-$('merken').onclick=()=>{if(gemerkt.some(g=>gleich(g,z)))return toast('Hast du schon gemerkt');gemerkt.unshift(kopie(z));schreib('kueche4-varianten',gemerkt);toast('Gemerkt, zu finden unter Ideen');liste()};
 const adresse=n=>(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z)+(n?'&von='+encodeURIComponent(n):'');
 const sName=()=>{const n=$('s-name').value.trim().slice(0,24);schreib('kueche4-name',n);return n},sText=n=>(n?n+': ':'')+'So würde ich die Küche machen: '+$('satz').textContent;
 const kopiere=async u=>{try{await navigator.clipboard.writeText(u);toast('Link kopiert')}catch{toast(u)}};
@@ -299,14 +297,10 @@ $('s-wa').onclick=()=>{const n=sName();open('https://wa.me/?text='+encodeURIComp
 $('s-mail').onclick=()=>{const n=sName();location.href='mailto:?subject='+encodeURIComponent('Küche in Farbe'+(n?' von '+n:''))+'&body='+encodeURIComponent(sText(n)+'\n\n'+adresse(n))};
 $('s-kopie').onclick=()=>{const n=sName();$('schick').close();kopiere(adresse(n))};
 // Vorlagen aus vorlagen.json: [{"name":"Anna","code":"p-…"}], neue Einträge einfach ergänzen
-let vorlagen=[];fetch('vorlagen.json').then(r=>r.json()).then(l=>{vorlagen=l.map(v=>({name:String(v.name||'').slice(0,24),z:ausCode(v.code)})).filter(v=>v.z);if(tab==='ideen')zeigVorlagen()}).catch(()=>{});
+let vorlagen=[];fetch('vorlagen.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>{vorlagen=l.map(v=>({name:String(v.name||'').slice(0,24),z:ausCode(v.code)})).filter(v=>v.z);if(tab==='ideen')zeigVorlagen()}).catch(()=>{});
 async function zeigVorlagen(){$('v-block').hidden=!vorlagen.length;$('vorlagen').innerHTML=vorlagen.map((v,i)=>`<div><button class="v" data-k="${i}"><canvas class="${tag?'tag':''}"></canvas><span></span></button></div>`).join('');$('vorlagen').querySelectorAll('span').forEach((s,i)=>s.textContent='von '+vorlagen[i].name);
   for(const[i,c]of[...$('vorlagen').querySelectorAll('canvas')].entries())try{(await male(c,vorlagen[i].z,ANSICHTEN[0],300))()}catch{}}
 klick('vorlagen',i=>{aendere(()=>z=kopie(vorlagen[i].z));toast('Idee von '+vorlagen[i].name)});
-async function liste(){$('leer').hidden=gemerkt.length>0;
-  $('gem').innerHTML=gemerkt.map((s,i)=>{const u=name(FARBEN,s.f.spuele),o=name(FARBEN,s.f.o2);return`<div><button class="v" data-k="${i}" aria-label="Variante ${i+1} öffnen: unten ${u}, oben ${o}, ${name(BOEDEN,s.b)}"><canvas class="${tag?'tag':''}"></canvas><span>${u===o?u:u+", "+o}, ${name(BOEDEN,s.b)}</span></button><button class="weg" data-w="${i}" aria-label="Variante ${i+1} entfernen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('');
-  for(const[i,c]of[...$('gem').querySelectorAll('canvas')].entries())try{(await male(c,gemerkt[i],ANSICHTEN[0],300))()}catch{}}
-$('gem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){gemerkt.splice(+b.dataset.w,1);schreib('kueche4-varianten',gemerkt);liste()}else aendere(()=>z=kopie(gemerkt[+b.dataset.k]))});
 // Antippen im Bild, Regler ziehen
 let zieht=null;const zieh=e=>{const r=zieht.getBoundingClientRect();$('fotos').style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
 $('fotos').addEventListener('pointerdown',e=>{const b=e.target.closest('.buehne');if(vgl&&b){zieht=b;b.setPointerCapture(e.pointerId);zieh(e)}});
@@ -321,7 +315,7 @@ $('fotos').addEventListener('click',async e=>{if(vgl)return;const el=e.target.cl
   if(await trifft(v,'boden','boden-sherwood.webp',x,y))return oeffne('boden')}catch{}});
 addEventListener('resize',()=>{passe();if(lOffen())lPasse()});new ResizeObserver(passe).observe($('pult'));
 addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n){aendere(()=>z=n);if(von())toast('Idee von '+von())}});
-zeichne();passe();bild();liste();$('v-block').hidden=true;if(ausCode(location.hash)&&von())toast('Idee von '+von());
+zeichne();passe();bild();$('v-block').hidden=true;if(ausCode(location.hash)&&von())toast('Idee von '+von());
 ANSICHTEN.forEach(async v=>{try{(await male(v.c('alt'),HEUTE,v))()}catch{}});
 // Übrige Bilder leise vorladen, damit der erste Wechsel sofort kommt
 setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>/^front-/.test(k)||GRIFFE.some(g=>g[3]&&k==='griffe-'+g[3])||k==='griffe-silber'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);
