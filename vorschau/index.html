@@ -36,7 +36,8 @@ svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke
 h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;letter-spacing:-.025em}
 #satz{margin:0;font-size:15px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
-#tabs button{flex:1;background:none;border:0;color:var(--mut);font:600 15px Familjen,system-ui,sans-serif;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0 2px}
+#tabs button{flex:1 1 auto;white-space:nowrap;background:none;border:0;color:var(--mut);font:600 15px Familjen,system-ui,sans-serif;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0}
+@media(max-width:359px){#tabs button{font-size:14px}}
 #tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #felder{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 -6px;padding:6px}
 .feld[hidden]{display:none}
@@ -51,6 +52,9 @@ h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;lette
 .metall{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
 .metall button{border:1px solid var(--line);background:var(--fl);border-radius:12px;color:var(--ink);font:500 15px Familjen,system-ui,sans-serif;padding:16px 8px 11px;display:grid;gap:12px;justify-items:center;align-content:space-between;cursor:pointer;line-height:1.2}.metall small,.toepfe small{display:block;color:var(--mut);font-size:13px;font-weight:500}
 .metall i{width:70%;max-width:88px;height:15px;border-radius:3px;box-shadow:0 7px 8px rgb(0 0 0/.35)}
+.ab{margin-top:18px}
+.metall.foto button{padding:6px 6px 10px;gap:8px}.metall.foto i{width:100%;max-width:none;height:auto;aspect-ratio:2/1;border-radius:7px;box-shadow:none;background:center/cover}
+#haehne i{aspect-ratio:4/3}
 .metall [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
 .gem div{position:relative}.gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
@@ -66,8 +70,8 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #leiste .rund{flex:0 1 46px;min-width:0}#leiste{flex:none;display:flex;gap:4px;align-items:center;justify-content:space-between}
 #tun{display:contents}#tun .btn{flex:0 1 46px;width:46px;min-width:0;height:46px;padding:0;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600}
 #tun span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:560px) and (min-height:600px){#teilen{flex:1 1 0!important}#wuerfel{flex:1 1 0!important}}
-@media(min-width:360px){#teilen{flex:0 0 auto;width:auto!important;padding:0 14px!important}#teilen span{position:static;width:auto;height:auto;clip-path:none}}
+@media(min-width:560px) and (min-height:600px){#tun #teilen,#tun #wuerfel{flex:1 1 0}}
+@media(min-width:360px) and (max-width:559px),(min-width:360px) and (max-height:599px){#tun #teilen{flex:0 0 auto;width:auto;padding:0 14px}#tun #teilen span{position:static;width:auto;height:auto;clip-path:none}}
 #teilen{background:var(--ink);color:#1d2426!important}
 #toast{position:fixed;left:0;right:0;width:fit-content;margin:0 auto;bottom:max(26px,env(safe-area-inset-bottom));transform:translateY(20px);background:#fff;color:#1d2426;padding:12px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);overflow-wrap:anywhere;z-index:5}
 #toast.an{opacity:1;transform:none}
@@ -102,11 +106,11 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <div id="app">
 <div id="fotos"></div>
 <div id="pult"><h1>Küche in Farbe</h1><div id="kopf"><p id="satz" aria-live="polite"></p><button id="summe" aria-label="Materialkosten aufschlüsseln"><small>Material ca.</small><b></b></button></div>
-<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="ideen">Ideen</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="ideen">Ideen</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
 <div id="felder"><section class="feld" id="f-farbe"><div class="chips" id="teile"></div><div class="toepfe" id="farben"></div></section>
 <section class="feld" id="f-griffe"><div class="metall" id="griffe"></div></section>
 <section class="feld" id="f-boden"><div class="toepfe breit" id="boeden"></div></section>
-<section class="feld" id="f-spuele"><h2>Spüle</h2><div class="metall" id="spuelen"></div><h2 class="ab">Wasserhahn</h2><div class="metall" id="haehne"></div></section>
+<section class="feld" id="f-spuele"><h2>Spüle</h2><div class="metall foto" id="spuelen"></div><h2 class="ab">Wasserhahn</h2><div class="metall foto" id="haehne"></div></section>
 <section class="feld" id="f-ideen"><div class="chips" id="vor"></div><div id="v-block"><h2>Vorlagen</h2><div class="gem" id="vorlagen"></div></div></section>
 <section class="feld" id="f-einkauf"><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
 <div id="artikel"></div>
@@ -117,17 +121,17 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <div id="l-unten"><button class="rund" id="l-minus" aria-label="Verkleinern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="l-stufe" aria-live="polite">100 %</span><button class="rund" id="l-plus" aria-label="Vergrößern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
 <dialog id="schick" aria-labelledby="s-titel"><form method="dialog"><h2 id="s-titel">Deine Küche teilen</h2><p>Mit deinem Namen kommt deine Idee als Vorlage auf diese Seite, sobald Philipp sie eingetragen hat. Schick ihm dafür den Link.</p><label for="s-name">Dein Name</label><input id="s-name" maxlength="24" autocomplete="given-name" placeholder="z. B. Anna"><div class="reihe"><button type="button" class="btn voll" id="s-teilen">An Philipp schicken</button><button type="button" class="btn" id="s-wa">WhatsApp</button><button type="button" class="btn" id="s-mail">Mail</button><button type="button" class="btn" id="s-kopie">Link kopieren</button></div><button class="rund" id="s-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
 <div id="toast" role="status"></div>
-<script src="artikel.js?v=5"></script>
+<script src="artikel.js?v=6"></script>
 <script>
 {
 // Fotos: je Ansicht Ordner, Größe, Lage der Ebenen. Alle Ansichten sind immer gleichzeitig zu sehen.
 // Neues Foto: Ebenen mit gleichen Dateinamen in einen eigenen Ordner legen und den Eintrag hier ändern. Fehlt ein Schrank im Foto, fehlt er einfach in „e“.
 // „ausschnitt“ zeigt nur einen Teil des Fotos [links, oben, breite, höhe].
 const ANSICHTEN=[
-{ordner:'bilder/1/',w:1932,h:2576,name:'Ganze Küche',punkte:[['o2',900,725],['spuele',900,1675],['boden',900,2254]],e:{"front-o1":[348,449,383,540],"front-o2":[717,440,371,559],"front-o3":[1068,431,410,577],"front-ofen":[197,2266,220,310],"front-geschirr":[382,1646,209,709],"front-schub":[572,1433,126,643],"front-ecke":[688,1409,69,497],"front-spuele":[752,1412,664,547],"front-hoch":[1386,1280,376,610],"front-sockel":[279,1868,1279,708],"griffe-silber":[609,827,863,1047],"griffe-grau":[607,825,867,1051],"griffe-schwarz":[607,825,867,1051],"boden":[292,1932,1297,644],"griffe-weg":[605,822,871,1057],"griffe-zamak":[611,828,853,1038],"griffe-edge":[610,826,856,1043],"griffe-blackline":[611,828,852,1038],"griffe-goldbreit":[611,829,855,1039]}},
+{ordner:'bilder/1/',w:1932,h:2576,name:'Ganze Küche',punkte:[['o2',900,725],['spuele',900,1675],['boden',900,2254]],e:{"front-o1":[348,449,383,540],"front-o2":[717,440,371,559],"front-o3":[1068,431,410,577],"front-ofen":[197,2266,220,310],"front-geschirr":[382,1646,209,709],"front-schub":[572,1433,126,643],"front-ecke":[688,1409,69,497],"front-spuele":[752,1412,664,547],"front-hoch":[1386,1280,376,610],"front-sockel":[279,1868,1279,708],"griffe-silber":[609,827,863,1047],"griffe-grau":[607,825,867,1051],"griffe-schwarz":[607,825,867,1051],"boden":[292,1932,1297,644],"griffe-weg":[605,822,871,1057],"griffe-zamak":[611,828,853,1038],"griffe-edge":[610,826,856,1043],"griffe-blackline":[611,828,852,1038],"griffe-goldbreit":[611,829,855,1039],"spuele":[660,1297,607,110],"hahn":[644,1032,646,401],"hahn-alt":[951,1181,113,150],"hahn-weg":[937,1167,147,178]}},
 {ordner:'bilder/2/',w:1932,h:2576,name:'Herdseite',punkte:[['kuehl',483,966]],e:{"front-ofen":[840,1814,410,326],"front-geschirr":[1242,1677,511,719],"front-schub":[662,1304,1270,1268],"front-sockel":[478,1660,1454,916],"front-kuehl":[314,620,659,1172],"griffe-silber":[598,1208,1334,1176],"griffe-grau":[595,1206,1337,1180],"griffe-schwarz":[595,1206,1337,1180],"boden":[100,1692,1728,884],"griffe-weg":[593,1203,1339,1185],"griffe-zamak":[605,1210,1327,1162],"griffe-edge":[598,1208,1334,1174],"griffe-blackline":[605,1211,1327,1161],"griffe-goldbreit":[598,1211,1334,1171]}},
 {ordner:'bilder/3/',w:1932,h:2576,name:'Schubladen',punkte:[],e:{"front-geschirr":[0,986,617,1202],"front-schub":[528,488,1296,1627],"front-ecke":[1407,528,525,1570],"front-spuele":[1596,1240,336,1336],"front-sockel":[0,1983,1836,593],"griffe-silber":[872,643,621,1169],"griffe-grau":[870,641,625,1173],"griffe-schwarz":[870,641,625,1173],"boden":[0,2036,1821,540],"griffe-weg":[865,635,636,1184],"griffe-zamak":[872,664,584,1124],"griffe-edge":[868,662,633,1149],"griffe-blackline":[874,671,606,1120],"griffe-goldbreit":[876,660,617,1154]}},
-{ordner:'bilder/4/',w:2576,h:1932,name:'Spüle',punkte:[],e:{"front-o1":[72,0,725,445],"front-o2":[748,0,770,491],"front-o3":[1505,0,983,546],"front-schub":[287,1387,518,545],"front-ecke":[707,1320,215,612],"front-spuele":[847,1333,1350,599],"front-hoch":[2094,1123,482,809],"griffe-silber":[445,101,1877,1831],"griffe-grau":[443,99,1881,1833],"griffe-schwarz":[443,99,1881,1833],"griffe-weg":[440,96,1886,1836],"griffe-zamak":[449,101,1856,1817],"griffe-edge":[446,98,1867,1834],"griffe-blackline":[451,102,1854,1822],"griffe-goldbreit":[450,104,1862,1826]}}];
+{ordner:'bilder/4/',w:2576,h:1932,name:'Spüle',punkte:[],e:{"front-o1":[72,0,725,445],"front-o2":[748,0,770,491],"front-o3":[1505,0,983,546],"front-schub":[287,1387,518,545],"front-ecke":[707,1320,215,612],"front-spuele":[847,1333,1350,599],"front-hoch":[2094,1123,482,809],"griffe-silber":[445,101,1877,1831],"griffe-grau":[443,99,1881,1833],"griffe-schwarz":[443,99,1881,1833],"griffe-weg":[440,96,1886,1836],"griffe-zamak":[449,101,1856,1817],"griffe-edge":[446,98,1867,1834],"griffe-blackline":[451,102,1854,1822],"griffe-goldbreit":[450,104,1862,1826],"spuele":[691,962,1192,447],"hahn":[676,484,1240,965],"hahn-alt":[1275,817,203,255],"hahn-weg":[1260,803,235,282]}}];
 const $=i=>document.getElementById(i),SEITE='https://philippstach.github.io/kueche-farbtool/vorschau/';
 const TEILE=[['o1','Oben links'],['o2','Oben Mitte'],['o3','Oben rechts'],['ofen','Unter dem Ofen'],['geschirr','Geschirrspüler'],['schub','Schubladen'],['ecke','Eckblende'],['spuele','Spülenschrank'],['hoch','Hoher Schrank'],['sockel','Sockelleiste'],['kuehl','Kühlschrank']];
 const OBEN=['o1','o2','o3'],UNTEN=['ofen','geschirr','schub','ecke','spuele','hoch','kuehl'];
@@ -135,8 +139,10 @@ const GRUPPEN=[['Alle unten',UNTEN],['Alle oben',OBEN],['Alles',[...OBEN,...UNTE
 const mach=(u,o,b,g,mehr={})=>{const f={};UNTEN.forEach(t=>f[t]=u);OBEN.forEach(t=>f[t]=o);f.sockel='original';Object.assign(f,mehr);return{f,b,g,s:'alt',h:'alt'}};
 const WS='weiss-mit-schmelz';
 const HEUTE=mach('original','original','alt','silber');
-const VOR=[['Taubenblau',mach('blau-mit-nebel',WS,'sherwood','schwarz')],['Salbei',mach('gruen-mit-salbei',WS,'sherwood','schwarz')],['Dunkelgrün',mach('gruen-mit-wald',WS,'fisch','silber')],['Nachtblau',mach('blau-mit-nacht',WS,'jackson','silber')],['Kaschmir rundum',mach('beige-mit-kaschmir','beige-mit-kaschmir','sherwood','schwarz')],['Terrakotta',mach('braun-mit-terrakotta',WS,'helsinki','grau')],['So ist es heute',HEUTE]];
-const PAARE=[['blau-mit-nebel',WS],['blau-mit-nebel','blau-mit-nebel'],['blau-mit-nacht',WS],['blau-mit-nacht','blau-mit-nebel'],['gruen-mit-salbei',WS],['gruen-mit-salbei','gruen-mit-salbei'],['gruen-mit-wald',WS],['gruen-mit-wald','beige-mit-kaschmir'],['gruen-mit-wald','gruen-mit-salbei'],['braun-mit-terrakotta',WS],['braun-mit-terrakotta','beige-mit-sand'],['beige-mit-kaschmir',WS],['beige-mit-sand',WS],['grau-mit-leinen',WS],['grau-mit-schwarz',WS],['grau-mit-schwarz','grau-mit-leinen']];
+const VOR=[['Taubenblau',mach('blau-mit-nebel',WS,'sherwood','schwarz')],['Salbei',mach('gruen-mit-salbei',WS,'sherwood','schwarz')],['Dunkelgrün',mach('gruen-mit-wald',WS,'fisch','silber')],['Jeansblau',mach('blau-mit-jeans',WS,'jackson','edge')],['Kaschmir rundum',mach('beige-mit-kaschmir','beige-mit-kaschmir','sherwood','schwarz')],['Moosgrün',mach('gruen-mit-moos','weiss-mit-vanille','antique','goldbreit')],['So ist es heute',HEUTE]];
+const PAARE=[['blau-mit-nebel',WS],['blau-mit-nebel','blau-mit-nebel'],['blau-mit-jeans',WS],['blau-mit-jeans','blau-mit-daemmerung'],['blau-mit-daemmerung',WS],['blau-mit-brise','weiss-mit-seide'],['gruen-mit-salbei',WS],['gruen-mit-salbei','gruen-mit-salbei'],['gruen-mit-wald',WS],['gruen-mit-wald','beige-mit-kaschmir'],['gruen-mit-wald','gruen-mit-salbei'],['gruen-mit-moos','weiss-mit-vanille'],['gruen-mit-matcha','weiss-mit-vanille'],['beige-mit-kaschmir',WS],['beige-mit-milchkaffee','weiss-mit-seide'],['grau-mit-leinen',WS],['grau-mit-platin',WS],['grau-mit-schwarz',WS],['grau-mit-schwarz','grau-mit-leinen'],['schwarz-mit-schwarz',WS],['schwarz-mit-schwarz','grau-mit-platin']];
+// Spüle und Hahn, die Philipp zusammen gefallen
+const BECKEN=[['alt','alt'],['rigil','nova'],['cascadaschwarz','nova'],['cascadaweiss','kalani']];
 const kopie=x=>JSON.parse(JSON.stringify(x)),name=(l,k)=>l.find(x=>x[0]===k)?.[1]??'',zahl=(l,k)=>l.findIndex(x=>x[0]===k),wahl=l=>l[Math.floor(Math.random()*l.length)];
 const gueltig=z=>{try{return TEILE.every(([t])=>FARBEN.some(f=>f[0]===z.f[t]))&&BOEDEN.some(b=>b[0]===z.b)&&GRIFFE.some(g=>g[0]===z.g)&&SPUELEN.some(s=>s[0]===z.s)&&HAEHNE.some(h=>h[0]===z.h)}catch{return false}};
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},schreib=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -194,6 +200,8 @@ async function bild(k){const n=++lauf;try{const erst=!gezeigt,f=await Promise.al
 async function leuchte(){if(ruhig.matches)return;for(const v of ANSICHTEN)try{const s=auswahl.filter(t=>v.e['front-'+t]),im=await Promise.all(s.map(t=>lade(v.ordner+`front-${t}.webp`))),c=v.c('schein'),f=feld(v);c.width=f[2]/3;c.height=f[3]/3;const x=c.getContext('2d');x.scale(1/3,1/3);x.translate(-f[0],-f[1]);
   s.forEach((t,i)=>{const[l,o,b,h]=v.e['front-'+t];x.drawImage(maske(im[i],b,h,'#fff'),l,o)});c.animate([{opacity:.55},{opacity:0}],{duration:650,easing:'ease-out'})}catch{}}
 const gleich=(a,b)=>code(a)===code(b);
+// Farbideen lassen Spüle und Hahn, wie sie gewählt sind. Nur „So ist es heute“ setzt alles zurück.
+const idee=v=>v===HEUTE?kopie(v):{...kopie(v),s:z.s,h:z.h};
 const eine=l=>{const n=[...new Set(l.map(t=>name(FARBEN,z.f[t])))];return n.length>2?'bunt gemischt':n.join(' und ')};
 const gruppe=()=>GRUPPEN.find(g=>g[1].length===auswahl.length&&g[1].every(t=>auswahl.includes(t)))?.[0];
 let toastZeit;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('an');clearTimeout(toastZeit);toastZeit=setTimeout(()=>$('toast').classList.remove('an'),2600)};
@@ -229,16 +237,16 @@ function korb(){const l=liste_(),summe=l.reduce((s,x)=>s+(x[3]||0),0),offen=l.so
 function zeichne(){
   const setze=(id,h)=>{const e=$(id),s=e.scrollLeft;e.innerHTML=h;e.scrollLeft=s};
   document.documentElement.style.setProperty('--ton',hex(z.f.spuele));
-  $('satz').textContent=`Unten ${eine(UNTEN)}, oben ${eine(OBEN)}, ${name(BOEDEN,z.b)}, Griffe: ${name(GRIFFE,z.g)}`;
+  $('satz').textContent=`Unten ${eine(UNTEN)}, oben ${eine(OBEN)}, ${name(BOEDEN,z.b)}, Griffe: ${name(GRIFFE,z.g)}`+(z.s==='alt'?'':', Spüle: '+name(SPUELEN,z.s))+(z.h==='alt'?'':', Hahn: '+name(HAEHNE,z.h));
   document.querySelectorAll('#tabs button').forEach(b=>{const an=b.dataset.t===tab;b.setAttribute('aria-selected',an);$('f-'+b.dataset.t).hidden=!an});
   const alle=[...GRUPPEN,...TEILE.map(([t,n])=>[n,[t]])];
   setze('teile',alle.map(([n,t],i)=>`<button data-k="${i}" aria-pressed="${t.length===auswahl.length&&t.every(x=>auswahl.includes(x))}">${n}</button>`).join(''));
-  setze('farben',FARBEN.map(([k,n])=>`<button data-k="${zahl(FARBEN,k)}" aria-pressed="${auswahl.every(t=>z.f[t]===k)}"><i style="background:${hex(k)}"></i>${n}</button>`).join(''));
+  setze('farben',FARBWAHL.map(([k,n])=>`<button data-k="${zahl(FARBEN,k)}" aria-pressed="${auswahl.every(t=>z.f[t]===k)}"><i style="background:${hex(k)}"></i>${n}</button>`).join(''));
   setze('griffe',GRIFFE.map((g,i)=>`<button data-k="${i}" aria-pressed="${g[0]===z.g}"><i style="background:${g[2]}"></i><span>${g[1]}<small>${g[5]?griffPreis(g):g[3]?'Preis folgt':'kostet nichts'}</small></span></button>`).join(''));
   setze('boeden',BOEDEN.map(([k,n,,p],i)=>`<button data-k="${i}" aria-pressed="${k===z.b}"><i style="background-image:url(bilder/muster-${k}.jpg)"></i><span>${n}<small>${p?euro(p)+'/m²':'bleibt'}</small></span></button>`).join(''));
-  const auswahlListe=(id,l,k)=>setze(id,l.map((x,i)=>`<button data-k="${i}" aria-pressed="${x[0]===k}"><i style="background:${x[5]||SILBER}"></i><span>${x[1]}<small>${x[3]?euro(x[3]):'bleibt'}</small></span></button>`).join(''));auswahlListe('spuelen',SPUELEN,z.s);auswahlListe('haehne',HAEHNE,z.h);
+  const auswahlListe=(id,l,k,art)=>setze(id,l.map((x,i)=>`<button data-k="${i}" aria-pressed="${x[0]===k}"><i style="background-image:url(bilder/muster-${art}-${x[0]}.jpg)"></i><span>${x[1]}<small>${x[3]?euro(x[3]):'bleibt'}</small></span></button>`).join(''));auswahlListe('spuelen',SPUELEN,z.s,'spuele');auswahlListe('haehne',HAEHNE,z.h,'hahn');
   document.querySelector('#tabs [data-t=spuele]').hidden=SPUELEN.length<2&&HAEHNE.length<2;
-  setze('vor',VOR.map(([n,v],i)=>`<button data-k="${i}" aria-pressed="${gleich(v,z)}">${n}</button>`).join(''));
+  setze('vor',VOR.map(([n,v],i)=>`<button data-k="${i}" aria-pressed="${gleich(idee(v),z)}">${n}</button>`).join(''));
   artikel();korb();
   $('b-rueck').disabled=!alt.length;
   $('b-tag').setAttribute('aria-pressed',tag);$('b-vgl').setAttribute('aria-pressed',vgl);$('fotos').classList.toggle('tag',tag);$('fotos').classList.toggle('vgl',vgl);
@@ -254,7 +262,7 @@ klick('griffe',i=>aendere(()=>z.g=GRIFFE[i][0],'front-schub'));
 klick('boeden',i=>aendere(()=>z.b=BOEDEN[i][0],'boden'));
 let zuletzt='s';
 klick('spuelen',i=>{zuletzt='s';aendere(()=>z.s=SPUELEN[i][0],'spuele')});klick('haehne',i=>{zuletzt='h';aendere(()=>z.h=HAEHNE[i][0],'hahn')});
-klick('vor',i=>aendere(()=>z=kopie(VOR[i][1])));
+klick('vor',i=>aendere(()=>z=idee(VOR[i][1])));
 $('summe').onclick=()=>document.querySelector('#tabs [data-t=einkauf]').click();
 $('korb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;laenge=Math.min(8,Math.max(1,Math.round(laenge*10+ +b.dataset.l)/10));schreib('kueche4-laenge',laenge);korb();$('korb').querySelector(`[data-l="${b.dataset.l}"]`)?.focus()});
 // Lupe: ein Foto groß, zoomen mit zwei Fingern, Mausrad, Trackpad, Doppeltippen oder Tasten
@@ -287,7 +295,7 @@ $('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.k
 $('b-rueck').onclick=()=>{if(alt.length){z=alt.pop();zeichne();bild()}};
 $('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')zeigVorlagen();toast(tag?'Tageslicht, angenähert':'Licht wie auf dem Foto')};
 $('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('fotos').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
-$('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0])}while(gleich(n,z));aendere(()=>z=n,wahl(['front-o2','front-spuele','boden']))};
+$('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0]);[n.s,n.h]=wahl(BECKEN)}while(gleich(n,z));aendere(()=>z=n,wahl(['front-o2','front-spuele','boden']))};
 const adresse=n=>(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z)+(n?'&von='+encodeURIComponent(n):'');
 const sName=()=>{const n=$('s-name').value.trim().slice(0,24);schreib('kueche4-name',n);return n},sText=n=>(n?n+': ':'')+'So würde ich die Küche machen: '+$('satz').textContent;
 const kopiere=async u=>{try{await navigator.clipboard.writeText(u);toast('Link kopiert')}catch{toast(u)}};
@@ -318,6 +326,6 @@ addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n){aendere(
 zeichne();passe();bild();$('v-block').hidden=true;if(ausCode(location.hash)&&von())toast('Idee von '+von());
 ANSICHTEN.forEach(async v=>{try{(await male(v.c('alt'),HEUTE,v))()}catch{}});
 // Übrige Bilder leise vorladen, damit der erste Wechsel sofort kommt
-setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>/^front-/.test(k)||GRIFFE.some(g=>g[3]&&k==='griffe-'+g[3])||k==='griffe-silber'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);
+setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>/^front-/.test(k)||GRIFFE.some(g=>g[3]&&k==='griffe-'+g[3])||k==='griffe-silber'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[]),...(v.e.spuele?[...SPUELEN.slice(1).map(s=>'spuele-'+s[0]),...HAEHNE.slice(1).map(h=>'hahn-'+h[0]),'hahn-weg','hahn-alt']:[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);
 }
 </script></body></html>

@@ -3,8 +3,10 @@
 const STAND='28.12.2026';
 
 // Lack: Name und Farbwert, dazu Preis je Liter. Laut Shop reicht 1 Liter für etwa 10 m² bei zwei Anstrichen.
-const TOENE='Weiß mit Schmelz eef0ec,Beige mit Kaschmir ddd8d4,Beige mit Sand d8c5b7,Grau mit Leinen cbc2bb,Blau mit Nebel 899baa,Blau mit Nacht 34526e,Grün mit Salbei bbc5b4,Grün mit Wald 335348,Braun mit Terrakotta bc7a60,Grau mit Schwarz 5a6264';
+const TOENE='Weiß mit Schmelz eef0ec,Beige mit Kaschmir ddd8d4,Beige mit Sand d8c5b7,Grau mit Leinen cbc2bb,Blau mit Nebel 899baa,Blau mit Nacht 34526e,Grün mit Salbei bbc5b4,Grün mit Wald 335348,Braun mit Terrakotta bc7a60,Grau mit Schwarz 5a6264,Weiß mit Vanille f0e9d7,Weiß mit Seide e9e1d7,Beige mit Milchkaffee c5b39f,Grau mit Platin c3beb9,Schwarz mit Schwarz 2c3134,Blau mit Brise acc4c6,Blau mit Dämmerung 97adbb,Blau mit Jeans 496573,Grün mit Matcha 9dad88,Grün mit Moos 65776f';
 const FARBEN=[['original','Wie jetzt',null],...TOENE.split(',').map(t=>{const n=t.slice(0,-7);return[n.toLowerCase().replace(/[äöüß ]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss',' ':'-'})[c]),n,'#'+t.slice(-6)]})];
+// Diese Töne stehen zur Auswahl, in dieser Reihenfolge. Abgewählte bleiben oben in der Liste, damit geteilte Links weiter stimmen.
+const FARBWAHL=('original weiss-mit-schmelz weiss-mit-vanille weiss-mit-seide beige-mit-kaschmir beige-mit-milchkaffee grau-mit-leinen grau-mit-platin grau-mit-schwarz schwarz-mit-schwarz blau-mit-brise blau-mit-daemmerung blau-mit-nebel blau-mit-jeans gruen-mit-salbei gruen-mit-matcha gruen-mit-moos gruen-mit-wald').split(' ').map(k=>FARBEN.find(f=>f[0]===k));
 const lackLink=k=>`https://www.misspompadour.de/p/misspompadour-${k}/der-alles-streichen-lack-1l/`;
 const LACK={preis:49,reicht:10};
 // Das Set ersetzt die erste Dose und bringt Grundierung, Versiegelung, Reiniger und Werkzeug mit
@@ -41,5 +43,14 @@ const BOEDEN=[['alt','Alter Boden','bleibt, wie er ist'],
 ['taipeh','Taipeh Stabparkett hell','2,8 mm dick, toom, Preis von Oktober, 2 m breit',11.99,'https://toom.de/p/cv-bodenbelag-taipeh-meterware-stabparkettoptik-hell-breite-2-m/10451997']];
 
 // Spülen und Wasserhähne: Schlüssel, Name, Hinweis, Preis, Link, Farbe für das Muster. Solange nur „alt“ drinsteht, zeigt das Tool keinen Reiter dafür.
-const SPUELEN=[['alt','Deine Spüle','bleibt, wie sie ist']];
-const HAEHNE=[['alt','Dein Wasserhahn','bleibt, wie er ist']];
+const SPUELEN=[['alt','Deine Spüle','bleibt, wie sie ist'],
+['rigil','Centa Rigil Edelstahl','außen 86 x 43,5 cm, mit Hahnloch, Hornbach',39.95,'https://www.hornbach.de/p/centa-spuele-rigil-860-x-435-mm-edelstahl/12209466/',SILBER],
+['cascadaweiss','Cascada 40 Granit weiß','außen 86 x 43,5 cm, Siphon dabei, Kaufland. Vor dem Kauf prüfen, ob das Becken rechts geht',133.89,'https://www.kaufland.de/product/551289763/','linear-gradient(#f6f5f2,#e3e1dc)'],
+['cascadaschwarz','Cascada 40 Granit schwarz','außen 86 x 43,5 cm, Siphon dabei, Kaufland. Vor dem Kauf prüfen, ob das Becken rechts geht',151.89,'https://www.kaufland.de/product/551285732/','linear-gradient(#2b2b2c,#1a1a1b)'],
+['cascadagrau','Cascada 40 Granit grau','außen 86 x 43,5 cm, Siphon dabei, Kaufland. Vor dem Kauf prüfen, ob das Becken rechts geht',152.1,'https://www.kaufland.de/product/551287094/','linear-gradient(#75777a,#616366)']];
+const HAEHNE=[['alt','Dein Wasserhahn','bleibt, wie er ist'],
+['concetto','Grohe Concetto chrom','Niederdruck, 36 cm hoch, Auslauf ausziehbar, nur über den Hornbach-Markt bestellbar',223.5,'https://www.hornbach.de/p/grohe-niederdruckarmatur-concetto-chrom-31212003/10020492/','linear-gradient(#fafafa,#8f9294 45%,#dfe1e2 60%,#74777a)'],
+['tiber','Series Tiber schwarz matt','Niederdruck, 40 cm hoch, flexibler Auslauf, Hornbach',99,'https://www.hornbach.de/p/series-kuechenarmatur-flexibel-niederdruckarmatur-tiber-schwarz-matt/12241933/',SCHWARZ],
+['kalani','Lenz Kalani chrom','Niederdruck, 43,6 cm hoch, Brause abnehmbar, toom',119.99,'https://toom.de/p/niederdruck-kuechenarmatur-kalani-herausziehbar-chromfarben-436-cm/5400806','linear-gradient(#fafafa,#8f9294 45%,#dfe1e2 60%,#74777a)'],
+['ilma','KEO Ilma chrom','Niederdruck, 44,2 cm hoch, Brause abnehmbar, Hornbach',109,'https://www.hornbach.de/p/keo-kuechenarmatur-niederdruckarmatur-mit-brause-flexibel-ilma-chrom/12241919/','linear-gradient(#fafafa,#8f9294 45%,#dfe1e2 60%,#74777a)'],
+['nova','Lenz Nova schwarz matt','Niederdruck, Brause abnehmbar, Bauhaus. Farbe vor dem Kauf prüfen',99.95,'https://www.bauhaus.info/spueltischarmaturen/lenz-spueltischarmatur-nova/p/32605000',SCHWARZ]];
