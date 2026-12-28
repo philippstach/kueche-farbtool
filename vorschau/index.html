@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Familjen,syst
 #fotos{--x:50%;display:flex;flex-wrap:wrap;gap:8px;flex:none;justify-content:center;align-content:center;align-self:center}
 .buehne{position:relative;flex:none;border-radius:12px;overflow:hidden;background:#222a2b;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-.tag .farbbild,#gem canvas.tag{filter:url(#tag)}
+.tag .farbbild,.gem canvas.tag{filter:url(#tag)}
 .farbbild{position:absolute;inset:0}
 .schein,.alt,.griff{pointer-events:none}.schein{opacity:0}
 .alt,.griff,.wort{visibility:hidden}.vgl .alt,.vgl .griff,.vgl .wort{visibility:visible}
@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Familjen,syst
 .punkt::before{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgb(255 255 255/.35)}
 .punkt::after{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #fff;animation:p 2s infinite ease-out}
 @keyframes p{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
-.benutzt .punkt,.vgl .punkt,.gross .punkt{opacity:0;pointer-events:none}.benutzt .punkt:focus-visible{opacity:1}
+.benutzt .punkt,.vgl .punkt{opacity:0;pointer-events:none}.benutzt .punkt:focus-visible{opacity:1}
 .rund{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--fl);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .rund[aria-pressed=true]{background:#fff;color:#1d2426}
 svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -52,10 +52,10 @@ h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;lette
 .metall button{border:1px solid var(--line);background:var(--fl);border-radius:12px;color:var(--ink);font:500 15px Familjen,system-ui,sans-serif;padding:16px 8px 11px;display:grid;gap:12px;justify-items:center;align-content:space-between;cursor:pointer;line-height:1.2}.metall small,.toepfe small{display:block;color:var(--mut);font-size:13px;font-weight:500}
 .metall i{width:70%;max-width:88px;height:15px;border-radius:3px;box-shadow:0 7px 8px rgb(0 0 0/.35)}
 .metall [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-#gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
-#gem div{position:relative}#gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
-#gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:6px;aspect-ratio:3/4}
-#gem .weg{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}#gem .weg svg{background:rgb(16 20 21/.75);border-radius:50%;padding:5px;width:26px;height:26px}
+.gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
+.gem div{position:relative}.gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
+.gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:6px;aspect-ratio:3/4}
+.gem .weg{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.gem .weg svg{background:rgb(16 20 21/.75);border-radius:50%;padding:5px;width:26px;height:26px}
 h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #leer{color:var(--mut);margin:0}
 #artikel{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:5px 6px 5px 14px;border-radius:14px;background:var(--fl);font-size:15px;line-height:1.2}
@@ -67,15 +67,13 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #leiste .rund{flex:0 1 46px;min-width:0}#leiste{flex:none;display:flex;gap:4px;align-items:center;justify-content:space-between}
 #tun{display:contents}#tun .btn{flex:0 1 46px;width:46px;min-width:0;height:46px;padding:0;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600}
 #tun span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#zu{display:none;position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:#fff;color:#1d2426}
-.gross{overflow:auto!important}.gross #app{height:auto;min-height:100%;justify-content:center}.gross #pult{display:none}.gross #zu{display:grid}
 #teilen{background:var(--ink);color:#1d2426!important}
 #toast{position:fixed;left:0;right:0;width:fit-content;margin:0 auto;bottom:max(26px,env(safe-area-inset-bottom));transform:translateY(20px);background:#fff;color:#1d2426;padding:12px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);overflow-wrap:anywhere;z-index:5}
 #toast.an{opacity:1;transform:none}
 .rund:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 #toast{bottom:auto;top:max(16px,env(safe-area-inset-top));transform:translateY(-20px)}
-#pult h1{display:none}@media(max-height:739px){#satz{display:none}}
+#pult h1{display:none}
 @media(min-width:560px) and (min-height:600px){#tun .btn{flex:1 1 auto;width:auto;padding:0 4px;gap:5px;font-size:15px}#tun svg{flex:none;width:20px}#tun span{position:static;width:auto;height:auto;clip-path:none}}
 /* Querformat: Fotos links, Bedienung rechts */
 @media(min-width:640px) and (min-aspect-ratio:1/1){
@@ -84,67 +82,70 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 }
 @media(min-width:640px) and (min-height:600px) and (min-aspect-ratio:1/1){#leiste{flex-wrap:wrap;gap:8px;justify-content:flex-start}#tun{display:flex;gap:8px;flex:1 0 100%}}
 @media(min-width:900px) and (min-height:600px) and (min-aspect-ratio:1/1){
-#pult{gap:14px}#pult h1{display:block}#satz{display:-webkit-box;-webkit-line-clamp:3;font-size:16px;color:var(--mut)}#tabs button{font-size:16px}
+#pult{gap:14px}#pult h1{display:block}#satz{-webkit-line-clamp:3;font-size:16px;color:var(--mut)}#tabs button{font-size:16px}
 }
+.ab{margin-top:18px}
+#kopf{display:flex;gap:12px;align-items:center;justify-content:space-between}#satz{flex:1}
+#summe{flex:none;border:1px solid var(--line);background:var(--fl);color:var(--ink);border-radius:14px;min-height:46px;padding:4px 14px;font:inherit;line-height:1.1;text-align:right;cursor:pointer}#summe small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}#summe b,#gesamt b{font-size:20px;font-variant-numeric:tabular-nums}
+.kurz{display:none}@media(max-height:739px){#kopf{display:none}.kurz{display:inline;font-variant-numeric:tabular-nums;white-space:nowrap}.lang{display:none}}
+#gesamt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0 8px;border-bottom:2px solid var(--line)}#gesamt small{display:block;color:var(--mut);font-size:13px}
+.stell{display:inline-flex;align-items:center;gap:8px;margin-top:6px}.stell button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:600 20px Familjen,system-ui,sans-serif;cursor:pointer}
+.auf{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;padding:0;cursor:pointer;display:grid;place-items:center}.auf svg{background:rgb(16 20 21/.72);border-radius:50%;padding:6px;width:30px;height:30px}.vgl .auf{display:none}
+#lupe{position:fixed;inset:0;z-index:4;background:#0c0f10}#lupe[hidden]{display:none}
+#l-feld{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}#l-feld.zieht{cursor:grabbing}#l-bild{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none}#l-bild.tag{filter:url(#tag)}
+#l-oben{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));pointer-events:none}#l-oben>*{pointer-events:auto}#l-wahl{margin:0;padding:0}#l-wahl button{background:rgb(16 20 21/.78)}#l-wahl [aria-pressed=true]{background:#fff}#l-oben .rund,#l-unten .rund{background:rgb(16 20 21/.78)}
+#l-unten{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px}#l-stufe{min-width:62px;text-align:center;background:rgb(16 20 21/.78);border-radius:20px;padding:6px 4px;font-variant-numeric:tabular-nums}
+#schick{border:0;border-radius:20px;background:#fff;color:#1d2426;padding:22px;width:min(420px,calc(100vw - 24px));font:inherit}#schick::backdrop{background:rgb(0 0 0/.6)}#schick h2{font-size:22px;margin:0 44px 8px 0}#schick p{margin:0 0 14px;color:#4a5557}#schick label{font-weight:600}#schick input{display:block;width:100%;font:inherit;font-size:17px;min-height:46px;margin:6px 0 14px;padding:0 14px;border:1px solid #879396;border-radius:12px;background:#fff;color:inherit}#schick .reihe{display:flex;flex-wrap:wrap;gap:8px}#schick .btn{color:inherit;border-color:#879396;flex:1 1 auto}#schick .voll{flex:1 0 100%;background:#1d2426;color:#fff;min-height:48px}#schick .rund{position:absolute;right:14px;top:14px;background:none;color:inherit}#schick :focus-visible{outline-color:#1d2426}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tag" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1.035 0 0 0  0 0 1.15 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.06" exponent=".72"/><feFuncG type="gamma" amplitude="1.06" exponent=".72"/><feFuncB type="gamma" amplitude="1.06" exponent=".72"/></feComponentTransfer></filter></svg>
 <div id="app">
 <div id="fotos"></div>
-<div id="pult"><h1>Küche in Farbe</h1><p id="satz" aria-live="polite"></p>
-<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="ideen">Ideen</button><button role="tab" data-t="einkauf">Einkauf</button></div>
+<div id="pult"><h1>Küche in Farbe</h1><div id="kopf"><p id="satz" aria-live="polite"></p><button id="summe" aria-label="Materialkosten aufschlüsseln"><small>Material ca.</small><b></b></button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="ideen">Ideen</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
 <div id="felder"><section class="feld" id="f-farbe"><div class="chips" id="teile"></div><div class="toepfe" id="farben"></div></section>
 <section class="feld" id="f-griffe"><div class="metall" id="griffe"></div></section>
 <section class="feld" id="f-boden"><div class="toepfe breit" id="boeden"></div></section>
-<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><h2>Gemerkt</h2><p id="leer">Noch nichts gemerkt. Tippe auf das Herz, wenn dir eine Kombination gefällt.</p><div id="gem"></div></section>
-<section class="feld" id="f-einkauf"><ul id="korb"></ul><p>Zwischenstand: Spülen, Wasserhähne und drei neue Griffe fehlen noch. Preise vom 27.12.2026, ohne Versand. Farben und Böden sind am Bildschirm nur angenähert.</p></section></div>
+<section class="feld" id="f-spuele"><h2>Spüle</h2><div class="metall" id="spuelen"></div><h2 class="ab">Wasserhahn</h2><div class="metall" id="haehne"></div></section>
+<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><div id="v-block"><h2>Vorlagen</h2><div class="gem" id="vorlagen"></div></div><h2 class="ab">Gemerkt</h2><p id="leer">Noch nichts gemerkt. Tippe auf das Herz, wenn dir eine Kombination gefällt.</p><div class="gem" id="gem"></div></section>
+<section class="feld" id="f-einkauf"><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
 <div id="artikel"></div>
-<div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos groß zeigen" title="Fotos groß zeigen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="merken" title="Merken"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg><span>Merken</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
-<button class="rund" id="zu" aria-label="Große Ansicht schließen" title="Große Ansicht schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos öffnen und zoomen" title="Fotos öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="merken" title="Merken"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg><span>Merken</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
+</div>
+<div id="lupe" role="dialog" aria-modal="true" aria-label="Foto groß" hidden><div id="l-feld"><canvas id="l-bild" role="img"></canvas></div>
+<div id="l-oben"><div class="chips" id="l-wahl"></div><button class="rund" id="l-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="l-unten"><button class="rund" id="l-minus" aria-label="Verkleinern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="l-stufe" aria-live="polite">100 %</span><button class="rund" id="l-plus" aria-label="Vergrößern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+<dialog id="schick" aria-labelledby="s-titel"><form method="dialog"><h2 id="s-titel">Deine Küche teilen</h2><p>Mit deinem Namen kommt deine Idee als Vorlage auf diese Seite, sobald Philipp sie eingetragen hat. Schick ihm dafür den Link.</p><label for="s-name">Dein Name</label><input id="s-name" maxlength="24" autocomplete="given-name" placeholder="z. B. Anna"><div class="reihe"><button type="button" class="btn voll" id="s-teilen">An Philipp schicken</button><button type="button" class="btn" id="s-wa">WhatsApp</button><button type="button" class="btn" id="s-mail">Mail</button><button type="button" class="btn" id="s-kopie">Link kopieren</button></div><button class="rund" id="s-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
 <div id="toast" role="status"></div>
+<script src="artikel.js"></script>
 <script>
 {
 // Fotos: je Ansicht Ordner, Größe, Lage der Ebenen. Alle Ansichten sind immer gleichzeitig zu sehen.
 // Neues Foto: Ebenen mit gleichen Dateinamen in einen eigenen Ordner legen und den Eintrag hier ändern. Fehlt ein Schrank im Foto, fehlt er einfach in „e“.
 // „ausschnitt“ zeigt nur einen Teil des Fotos [links, oben, breite, höhe].
 const ANSICHTEN=[
-{ordner:'bilder/1/',w:1200,h:1600,name:'Ganze Küche',punkte:[['o2',560,450],['spuele',560,1040],['boden',560,1400]],e:{"front-o1":[216,279,238,336],"front-o2":[445,273,231,348],"front-o3":[663,267,255,359],"front-ofen":[122,1407,137,193],"front-geschirr":[237,1022,130,441],"front-schub":[355,890,78,399],"front-ecke":[427,875,43,309],"front-spuele":[467,877,413,340],"front-hoch":[861,795,234,379],"front-sockel":[173,1160,795,440],"griffe-grau":[377,512,538,654],"griffe-schwarz":[377,512,538,654],"boden":[181,1200,806,400]}},
-{ordner:'bilder/2/',w:1200,h:1600,name:'Herdseite',punkte:[['kuehl',300,600]],e:{"front-ofen":[522,1127,254,202],"front-geschirr":[772,1042,317,446],"front-schub":[411,810,789,788],"front-sockel":[297,1031,903,569],"front-kuehl":[195,385,410,728],"griffe-grau":[370,749,830,731],"griffe-schwarz":[370,749,830,731],"boden":[62,1051,1074,549]}},
-{ordner:'bilder/3/',w:1200,h:1600,name:'Schubladen',punkte:[],e:{"front-geschirr":[0,612,383,747],"front-schub":[328,303,805,1011],"front-ecke":[874,328,326,975],"front-spuele":[991,770,209,830],"front-sockel":[0,1231,1141,369],"griffe-grau":[540,404,388,720],"griffe-schwarz":[540,404,388,720],"boden":[0,1264,1132,336]}},
-{ordner:'bilder/4/',w:1600,h:1200,name:'Spüle',punkte:[],e:{"front-o1":[44,0,451,277],"front-o2":[464,0,479,305],"front-o3":[934,0,612,339],"front-schub":[178,861,322,339],"front-ecke":[439,820,134,380],"front-spuele":[526,828,839,372],"front-hoch":[1301,697,299,503],"griffe-grau":[276,60,1168,1140],"griffe-schwarz":[276,60,1168,1140]}}];
+{ordner:'bilder/1/',w:1932,h:2576,name:'Ganze Küche',punkte:[['o2',900,725],['spuele',900,1675],['boden',900,2254]],e:{"front-o1":[348,449,383,540],"front-o2":[717,440,371,559],"front-o3":[1068,431,410,577],"front-ofen":[197,2266,220,310],"front-geschirr":[382,1646,209,709],"front-schub":[572,1433,126,643],"front-ecke":[688,1409,69,497],"front-spuele":[752,1412,664,547],"front-hoch":[1386,1280,376,610],"front-sockel":[279,1868,1279,708],"griffe-silber":[609,827,863,1047],"griffe-grau":[607,825,867,1051],"griffe-schwarz":[607,825,867,1051],"boden":[292,1932,1297,644]}},
+{ordner:'bilder/2/',w:1932,h:2576,name:'Herdseite',punkte:[['kuehl',483,966]],e:{"front-ofen":[840,1814,410,326],"front-geschirr":[1242,1677,511,719],"front-schub":[662,1304,1270,1268],"front-sockel":[478,1660,1454,916],"front-kuehl":[314,620,659,1172],"griffe-silber":[598,1208,1334,1176],"griffe-grau":[595,1206,1337,1180],"griffe-schwarz":[595,1206,1337,1180],"boden":[100,1692,1728,884]}},
+{ordner:'bilder/3/',w:1932,h:2576,name:'Schubladen',punkte:[],e:{"front-geschirr":[0,986,617,1202],"front-schub":[528,488,1296,1627],"front-ecke":[1407,528,525,1570],"front-spuele":[1596,1240,336,1336],"front-sockel":[0,1983,1836,593],"griffe-silber":[872,643,621,1169],"griffe-grau":[870,641,625,1173],"griffe-schwarz":[870,641,625,1173],"boden":[0,2036,1821,540]}},
+{ordner:'bilder/4/',w:2576,h:1932,name:'Spüle',punkte:[],e:{"front-o1":[72,0,725,445],"front-o2":[748,0,770,491],"front-o3":[1505,0,983,546],"front-schub":[287,1387,518,545],"front-ecke":[707,1320,215,612],"front-spuele":[847,1333,1350,599],"front-hoch":[2094,1123,482,809],"griffe-silber":[445,101,1877,1831],"griffe-grau":[443,99,1881,1833],"griffe-schwarz":[443,99,1881,1833]}}];
 const $=i=>document.getElementById(i),SEITE='https://philippstach.github.io/kueche-farbtool/vorschau/';
-// Zehn Farbtöne aus dem MissPompadour-Shop, Farbwert aus dem Dosenbild. Reihenfolge von FARBEN, TEILE, GRIFFE und BOEDEN steckt in geteilten Links: Neues nur hinten anhängen.
-const TOENE='Weiß mit Schmelz eef0ec,Beige mit Kaschmir ddd8d4,Beige mit Sand d8c5b7,Grau mit Leinen cbc2bb,Blau mit Nebel 899baa,Blau mit Nacht 34526e,Grün mit Salbei bbc5b4,Grün mit Wald 335348,Braun mit Terrakotta bc7a60,Grau mit Schwarz 5a6264';
-const FARBEN=[['original','Wie jetzt',null],...TOENE.split(',').map(t=>{const n=t.slice(0,-7);return[n.toLowerCase().replace(/[äöüß ]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss',' ':'-'})[c]),n,'#'+t.slice(-6)]})];
-const lackLink=k=>`https://www.misspompadour.de/p/misspompadour-${k}/der-alles-streichen-lack-1l/`;
-const SET=['Küchen-Streich-Set klein','Lack in einem Farbton, Grundierung, Klarlack und Werkzeug, laut Shop für bis zu 10 m². Ersetzt eine Dose oben.','169,80 €','https://www.misspompadour.de/p/kuechen-streich-set-mit-dem-alles-streichen-lack/kleines-set/'];
 const TEILE=[['o1','Oben links'],['o2','Oben Mitte'],['o3','Oben rechts'],['ofen','Unter dem Ofen'],['geschirr','Geschirrspüler'],['schub','Schubladen'],['ecke','Eckblende'],['spuele','Spülenschrank'],['hoch','Hoher Schrank'],['sockel','Sockelleiste'],['kuehl','Kühlschrank']];
 const OBEN=['o1','o2','o3'],UNTEN=['ofen','geschirr','schub','ecke','spuele','hoch','kuehl'];
 const GRUPPEN=[['Alle unten',UNTEN],['Alle oben',OBEN],['Alles',[...OBEN,...UNTEN]]];
-const STUECK=14; // Griffe auf dem Foto
-const SILBER='linear-gradient(#f4f4f2,#a9aaa8 45%,#d9dad8 55%,#80817f)',SCHWARZ='linear-gradient(#302e2e,#232222)',GRAU='linear-gradient(#7a7c7e,#66686a)';
-// Schlüssel, Name, Muster, Ebene, Hinweis, Preis, Link, je Stück
-const GRIFFE=[['silber','Deine Griffe',SILBER,null,'bleiben, wie sie sind'],
-['grau','Deine in Grau matt',GRAU,'grau','mit Sprühlack lackiert, passender Lack folgt'],
-['schwarz','Deine in Schwarz matt',SCHWARZ,'schwarz','Sprühlack Maston ONE matt, RAL 9005, 400 ml',9.95,'https://www.hornbach.de/p/spruehlack-maston-one-matt-schwarz-400-ml/6005600/']];
-const BOEDEN=[['alt','Alter Boden','bleibt, wie er ist'],
-['sherwood','Togo Sherwood blond','Dielen 25 x 133 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-togo-holzdielenoptik-sherwood-blond-fb2013-dielen-25x133-cm-200-cm-breit-meterware/10478777/'],
-['helsinki','Helsinki beige','Dielen 16,6 x 100 cm, 2 m breit',8.95,'https://www.hornbach.de/p/pvc-boden-helsinki-holzdielenoptik-beige-fb536-dielen-16-6x100-cm-200-cm-breit-meterware/10557810/'],
-['jackson','Jackson Sweet Oak','Dielen 18 x 150 cm, 2 m breit',12.95,'https://www.hornbach.de/p/pvc-boden-jackson-holzdielenoptik-sweet-oak-fb627m-dielen-18x150-cm-200-cm-breit-meterware/10452437/'],
-['terni','Terni grau','Dielen 20 x 150 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-terni-holzdielenoptik-grau-fb592-dielen-20x150-cm-200-cm-breit-meterware/10580380/'],
-['fisch','Terni Fischgrät','Stäbe 8 x 24 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-terni-fischgraet-optik-braun-fb585-dielen-8x24-cm-200-cm-breit-meterware/10580374/']];
-const mach=(u,o,b,g,mehr={})=>{const f={};UNTEN.forEach(t=>f[t]=u);OBEN.forEach(t=>f[t]=o);f.sockel='original';Object.assign(f,mehr);return{f,b,g}};
+const mach=(u,o,b,g,mehr={})=>{const f={};UNTEN.forEach(t=>f[t]=u);OBEN.forEach(t=>f[t]=o);f.sockel='original';Object.assign(f,mehr);return{f,b,g,s:'alt',h:'alt'}};
 const WS='weiss-mit-schmelz';
 const HEUTE=mach('original','original','alt','silber');
 const VOR=[['Taubenblau',mach('blau-mit-nebel',WS,'sherwood','schwarz')],['Salbei',mach('gruen-mit-salbei',WS,'sherwood','schwarz')],['Dunkelgrün',mach('gruen-mit-wald',WS,'fisch','silber')],['Nachtblau',mach('blau-mit-nacht',WS,'jackson','silber')],['Kaschmir rundum',mach('beige-mit-kaschmir','beige-mit-kaschmir','sherwood','schwarz')],['Terrakotta',mach('braun-mit-terrakotta',WS,'helsinki','grau')],['So ist es heute',HEUTE]];
 const PAARE=[['blau-mit-nebel',WS],['blau-mit-nebel','blau-mit-nebel'],['blau-mit-nacht',WS],['blau-mit-nacht','blau-mit-nebel'],['gruen-mit-salbei',WS],['gruen-mit-salbei','gruen-mit-salbei'],['gruen-mit-wald',WS],['gruen-mit-wald','beige-mit-kaschmir'],['gruen-mit-wald','gruen-mit-salbei'],['braun-mit-terrakotta',WS],['braun-mit-terrakotta','beige-mit-sand'],['beige-mit-kaschmir',WS],['beige-mit-sand',WS],['grau-mit-leinen',WS],['grau-mit-schwarz',WS],['grau-mit-schwarz','grau-mit-leinen']];
 const kopie=x=>JSON.parse(JSON.stringify(x)),name=(l,k)=>l.find(x=>x[0]===k)?.[1]??'',zahl=(l,k)=>l.findIndex(x=>x[0]===k),wahl=l=>l[Math.floor(Math.random()*l.length)];
-const gueltig=z=>{try{return TEILE.every(([t])=>FARBEN.some(f=>f[0]===z.f[t]))&&BOEDEN.some(b=>b[0]===z.b)&&GRIFFE.some(g=>g[0]===z.g)}catch{return false}};
+const gueltig=z=>{try{return TEILE.every(([t])=>FARBEN.some(f=>f[0]===z.f[t]))&&BOEDEN.some(b=>b[0]===z.b)&&GRIFFE.some(g=>g[0]===z.g)&&SPUELEN.some(s=>s[0]===z.s)&&HAEHNE.some(h=>h[0]===z.h)}catch{return false}};
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},schreib=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const code=z=>'p-'+TEILE.map(([t])=>zahl(FARBEN,z.f[t]).toString(36)).join('')+'-'+zahl(BOEDEN,z.b).toString(36)+'-'+zahl(GRIFFE,z.g).toString(36);
-const ausCode=h=>{const m=/^#?p-([0-9a-z]{11})-([0-9a-z])-([0-9a-z])$/.exec(h||'');if(!m)return null;const f={};[...m[1]].forEach((c,i)=>f[TEILE[i][0]]=FARBEN[parseInt(c,36)]?.[0]);const z={f,b:BOEDEN[parseInt(m[2],36)]?.[0],g:GRIFFE[parseInt(m[3],36)]?.[0]};return gueltig(z)?z:null};
-let z=ausCode(location.hash)||lies('kueche4-stand',null);if(!gueltig(z))z=kopie(VOR[0][1]);
-let gemerkt=lies('kueche4-varianten',[]);gemerkt=Array.isArray(gemerkt)?gemerkt.filter(gueltig):[];
+const code=z=>'p-'+TEILE.map(([t])=>zahl(FARBEN,z.f[t]).toString(36)).join('')+'-'+zahl(BOEDEN,z.b).toString(36)+'-'+[zahl(GRIFFE,z.g),...(z.s==='alt'&&z.h==='alt'?[]:[zahl(SPUELEN,z.s),zahl(HAEHNE,z.h)])].map(n=>n.toString(36)).join('-');
+const ausCode=h=>{const m=/^#?p-([0-9a-z]{11})-([0-9a-z])-([0-9a-z])(?:-([0-9a-z])-([0-9a-z]))?(?:&von=[^&]*)?$/.exec(h||'');if(!m)return null;const f={};[...m[1]].forEach((c,i)=>f[TEILE[i][0]]=FARBEN[parseInt(c,36)]?.[0]);const z={f,b:BOEDEN[parseInt(m[2],36)]?.[0],g:GRIFFE[parseInt(m[3],36)]?.[0],s:SPUELEN[parseInt(m[4]||'0',36)]?.[0],h:HAEHNE[parseInt(m[5]||'0',36)]?.[0]};return gueltig(z)?z:null};
+const von=()=>{try{return decodeURIComponent(/&von=([^&]*)/.exec(location.hash)?.[1]||'').slice(0,24)}catch{return''}};
+const ganz=z=>z&&{s:'alt',h:'alt',...z};
+let z=ausCode(location.hash)||ganz(lies('kueche4-stand',null));if(!gueltig(z))z=kopie(VOR[0][1]);
+let gemerkt=lies('kueche4-varianten',[]);gemerkt=Array.isArray(gemerkt)?gemerkt.map(ganz).filter(gueltig):[];
 let auswahl=[...UNTEN],alt=[],tag=false,vgl=false,tab='farbe',gezeigt=false,laufend=[],lauf=0;
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 const bilder={},lade=n=>bilder[n]??=new Promise((ok,nein)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{delete bilder[n];nein(Error(n))};i.src=n});
@@ -154,26 +155,29 @@ const WEISS=[238,236,228],ton=k=>'rgb('+[1,3,5].map((p,i)=>Math.min(255,Math.rou
 const hilf=document.createElement('canvas');
 const maske=(im,b,h,farbe)=>{hilf.width=b;hilf.height=h;const y=hilf.getContext('2d');y.drawImage(im,0,0);y.globalCompositeOperation='source-in';y.fillStyle=farbe;y.fillRect(0,0,b,h);return hilf};
 const feld=v=>v.ausschnitt||[0,0,v.w,v.h],ebene=k=>GRIFFE.find(g=>g[0]===k)[3];
-async function male(cv,s,v,breite=feld(v)[2]){
+const KLEIN=v=>Math.min(feld(v)[2],v.w>v.h?1400:1050);
+async function male(cv,s,v,breite=KLEIN(v)){
   const d=n=>v.ordner+n,teile=TEILE.map(([t])=>t).filter(t=>s.f[t]!=='original'&&v.e['front-'+t]),g=ebene(s.g)&&v.e['griffe-'+ebene(s.g)]?'griffe-'+ebene(s.g):'',bo=s.b!=='alt'&&v.e.boden;
-  const namen=['kueche.jpg',...teile.map(t=>`front-${t}.webp`),...(bo?[`boden-${s.b}.webp`]:[]),...(g?[g+'.webp']:[])];
+  const ga=GRIFFE.find(x=>x[0]===s.g)[7]&&v.e['griffe-weg'],sp=s.s!=='alt'&&v.e.spuele,ha=s.h!=='alt'&&v.e.hahn,weg=(sp||ha)&&v.e['hahn-weg'];
+  // Reihenfolge der Ebenen: Datei, Lage. Fronten werden dazwischen multipliziert.
+  const unten=[...(bo?[[`boden-${s.b}`,'boden']]:[]),...(ga?[['griffe-weg','griffe-weg']]:[])],griff=g||(v.e['griffe-silber']?'griffe-silber':''),oben=[...(griff?[[griff,griff]]:[]),...(weg?[['hahn-weg','hahn-weg']]:[]),...(sp?[['spuele-'+s.s,'spuele']]:[]),...(ha?[['hahn-'+s.h,'hahn']]:sp&&v.e['hahn-alt']?[['hahn-alt','hahn-alt']]:[])];
+  const namen=['kueche.jpg',...teile.map(t=>`front-${t}.webp`),...[...unten,...oben].map(x=>x[0]+'.webp')];
   const im=Object.fromEntries((await Promise.all(namen.map(n=>lade(d(n))))).map((b,i)=>[namen[i],b]));
   return()=>{const[l,o,b,h]=feld(v),m=breite/b;cv.width=breite;cv.height=Math.round(h*m);const x=cv.getContext('2d');x.scale(m,m);x.translate(-l,-o);x.drawImage(im['kueche.jpg'],0,0,v.w,v.h);
-    if(bo)x.drawImage(im[`boden-${s.b}.webp`],...v.e.boden);
+    for(const[n,k]of unten)x.drawImage(im[n+'.webp'],...v.e[k]);
     x.globalCompositeOperation='multiply';for(const t of teile){const[l,o,b,h]=v.e['front-'+t];x.drawImage(maske(im[`front-${t}.webp`],b,h,ton(s.f[t])),l,o)}
-    x.globalCompositeOperation='source-over';if(g)x.drawImage(im[g+'.webp'],...v.e[g])}}
+    x.globalCompositeOperation='source-over';for(const[n,k]of oben)x.drawImage(im[n+'.webp'],...v.e[k])}}
 // Fotos aufbauen
-$('fotos').innerHTML=ANSICHTEN.map((v,i)=>`<div class="buehne" data-v="${i}"><div class="farbbild"><canvas class="unten" role="img" aria-label="${v.name} mit der gewählten Kombination"></canvas><canvas class="neu" aria-hidden="true"></canvas><canvas class="schein" aria-hidden="true"></canvas><canvas class="alt" aria-hidden="true"></canvas></div><div class="griff"></div><span class="wort" style="left:8px">Vorher</span><span class="wort" style="right:8px">Nachher</span>${v.punkte.map(([t,x,y])=>{const[l,o,b,h]=feld(v);return`<button class="punkt" data-p="${t}" style="left:${(x-l)/b*100}%;top:${(y-o)/h*100}%" aria-label="${t==='boden'?'Boden':name(TEILE,t)} ändern"></button>`}).join('')}</div>`).join('');
+$('fotos').innerHTML=ANSICHTEN.map((v,i)=>`<div class="buehne" data-v="${i}"><div class="farbbild"><canvas class="unten" role="img" aria-label="${v.name} mit der gewählten Kombination"></canvas><canvas class="neu" aria-hidden="true"></canvas><canvas class="schein" aria-hidden="true"></canvas><canvas class="alt" aria-hidden="true"></canvas></div><div class="griff"></div><span class="wort" style="left:8px">Vorher</span><span class="wort" style="right:8px">Nachher</span>${v.punkte.map(([t,x,y])=>{const[l,o,b,h]=feld(v);return`<button class="punkt" data-p="${t}" style="left:${(x-l)/b*100}%;top:${(y-o)/h*100}%" aria-label="${t==='boden'?'Boden':name(TEILE,t)} ändern"></button>`}).join('')}<button class="auf" data-v="${i}" aria-label="${v.name} öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button></div>`).join('');
 ANSICHTEN.forEach((v,i)=>{v.el=$('fotos').children[i];v.c=n=>v.el.querySelector('.'+n)});
 // Größe: alle Aufteilungen in Reihen durchrechnen und die nehmen, bei der die Fotos am größten sind
-function passe(){const gross=document.body.classList.contains('gross'),W=innerWidth,H=innerHeight,quer=matchMedia('(min-width:640px) and (min-aspect-ratio:1/1)').matches,s=getComputedStyle($('app')),px=n=>parseFloat(s[n])||0,gap=8,n=ANSICHTEN.length;
+function passe(){const W=innerWidth,H=innerHeight,quer=matchMedia('(min-width:640px) and (min-aspect-ratio:1/1)').matches,s=getComputedStyle($('app')),px=n=>parseFloat(s[n])||0,gap=8,n=ANSICHTEN.length;
   let b=W-px('paddingLeft')-px('paddingRight'),h=H-px('paddingTop')-px('paddingBottom');const v=ANSICHTEN.map(v=>feld(v)[2]/feld(v)[3]);
-  if(!gross){if(quer)b-=$('pult').offsetWidth+px('columnGap');else h-=Math.max(318,Math.min(H*.42,400))+px('rowGap')}
-  let best=null;const roll=gross&&!quer;
+  if(quer)b-=$('pult').offsetWidth+px('columnGap');else h-=Math.max(318,Math.min(H*.42,400))+px('rowGap');
+  let best=null;
   for(let m=0;m<1<<(n-1);m++){const reihen=[[0]];for(let i=1;i<n;i++)m>>(i-1)&1?reihen.push([i]):reihen.at(-1).push(i);
-    if(roll&&reihen.length<n)continue;
     // Breite x: Summe der Reihenhöhen (x - Lücken) / Seitenverhältnis muss in h passen
-    const S=reihen.map(r=>r.reduce((a,i)=>a+v[i],0)),kehr=S.reduce((a,c)=>a+1/c,0),fest=reihen.reduce((a,r,k)=>a+gap*(r.length-1)/S[k],0),x=roll?b:Math.min(b,(h-gap*(reihen.length-1)+fest)/kehr);
+    const S=reihen.map(r=>r.reduce((a,i)=>a+v[i],0)),kehr=S.reduce((a,c)=>a+1/c,0),fest=reihen.reduce((a,r,k)=>a+gap*(r.length-1)/S[k],0),x=Math.min(b,(h-gap*(reihen.length-1)+fest)/kehr);
     const hs=reihen.map((r,k)=>(x-gap*(r.length-1))/S[k]);if(hs.some(y=>y<20))continue;
     const klein=Math.min(...reihen.flatMap((r,k)=>r.map(i=>hs[k]*hs[k]*v[i]))),flaeche=hs.reduce((a,y,k)=>a+y*y*S[k],0),wert=flaeche+4*klein;
     if(!best||wert>best.wert)best={wert,x,reihen,hs}}
@@ -188,7 +192,7 @@ async function bild(k){const n=++lauf;try{const erst=!gezeigt,f=await Promise.al
       l.w=v.c('neu').animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${R}px at ${p})`}],{duration:750,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'})}
     const w=laufend[0].w;w.onfinish=()=>{if(laufend[0]?.w===w)fertig()};
   }catch(e){if(n===lauf)toast('Ein Bild konnte nicht geladen werden. Bitte noch mal versuchen.')}}
-async function leuchte(){if(ruhig.matches)return;for(const v of ANSICHTEN)try{const s=auswahl.filter(t=>v.e['front-'+t]),im=await Promise.all(s.map(t=>lade(v.ordner+`front-${t}.webp`))),c=v.c('schein'),f=feld(v);c.width=f[2]/2;c.height=f[3]/2;const x=c.getContext('2d');x.scale(.5,.5);x.translate(-f[0],-f[1]);
+async function leuchte(){if(ruhig.matches)return;for(const v of ANSICHTEN)try{const s=auswahl.filter(t=>v.e['front-'+t]),im=await Promise.all(s.map(t=>lade(v.ordner+`front-${t}.webp`))),c=v.c('schein'),f=feld(v);c.width=f[2]/3;c.height=f[3]/3;const x=c.getContext('2d');x.scale(1/3,1/3);x.translate(-f[0],-f[1]);
   s.forEach((t,i)=>{const[l,o,b,h]=v.e['front-'+t];x.drawImage(maske(im[i],b,h,'#fff'),l,o)});c.animate([{opacity:.55},{opacity:0}],{duration:650,easing:'ease-out'})}catch{}}
 const gleich=(a,b)=>code(a)===code(b);
 const eine=l=>{const n=[...new Set(l.map(t=>name(FARBEN,z.f[t])))];return n.length>2?'bunt gemischt':n.join(' und ')};
@@ -199,17 +203,30 @@ const wo=k=>{let t=TEILE.map(x=>x[0]).filter(t=>z.f[t]===k);const r=[];for(const
 const griffPreis=g=>g[7]?euro(g[5])+' je Stück':euro(g[5])+' je Dose';
 const shop=(u,n)=>`<a class="shop" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${n} im Shop öffnen">Zum Shop</a>`;
 function artikel(){let n,d,u;
-  if(tab==='farbe'){const k=z.f[auswahl[0]];if(!auswahl.every(t=>z.f[t]===k)){n='Verschiedene Farben';d='Alle Töne stehen unter Einkauf'}else if(k==='original'){n='Front bleibt, wie sie ist';d='Such dir unten einen Ton aus'}else{n=name(FARBEN,k);d='Lack 1 l, 49,00 €';u=lackLink(k)}}
+  if(tab==='farbe'){const k=z.f[auswahl[0]];if(!auswahl.every(t=>z.f[t]===k)){n='Verschiedene Farben';d='Alle Töne stehen unter Einkauf'}else if(k==='original'){n='Front bleibt, wie sie ist';d='Such dir unten einen Ton aus'}else{n=name(FARBEN,k);d='Lack 1 l, '+euro(LACK.preis);u=lackLink(k)}}
   if(tab==='griffe'){const g=GRIFFE.find(g=>g[0]===z.g);n=g[1];d=g[4]+(g[5]?', '+griffPreis(g):'');u=g[6]}
+  if(tab==='spuele'){const s=SPUELEN.find(x=>x[0]===z.s),h=HAEHNE.find(x=>x[0]===z.h),x=zuletzt==='h'?h:s;n=x[1];d=x[2]+(x[3]?', '+euro(x[3]):'');u=x[4]}
   if(tab==='boden'){const b=BOEDEN.find(b=>b[0]===z.b);n=b[1];d=b[2]+(b[3]?', '+euro(b[3])+'/m²':'');u=b[4]}
   $('artikel').hidden=!n;$('artikel').innerHTML=n?`<div>${n}<small>${d}</small></div>${u?shop(u,n):''}`:''}
-function korb(){const l=[],farben=[...new Set(TEILE.map(([t])=>z.f[t]))].filter(k=>k!=='original');
-  for(const k of farben)l.push([hex(k),name(FARBEN,k),'Alles-Streichen-Lack 1 l für '+wo(k),'49,00 €',lackLink(k)]);
-  if(farben.length)l.push([null,...SET]);
-  const b=BOEDEN.find(b=>b[0]===z.b),g=GRIFFE.find(g=>g[0]===z.g);
-  if(b[3])l.push([`url(bilder/muster-${b[0]}.jpg)`,'PVC-Boden '+b[1],b[2],euro(b[3])+'/m²',b[4]]);
-  if(g[5])l.push([g[2],'Griffe: '+g[1],g[4]+(g[7]?`, ${STUECK} Stück zu ${euro(g[5])}`:''),euro(g[7]?STUECK*g[5]:g[5]),g[6]]);
-  $('korb').innerHTML=l.map(([f,n,d,p,u])=>`<li>${f?`<i style="background:${f};background-size:cover"></i>`:'<i style="background:conic-gradient(#899baa,#bbc5b4,#bc7a60,#e4cf98,#899baa)"></i>'}<div>${n}<small>${d}</small><b>${p}</b></div>${shop(u,n)}</li>`).join('')||'<li>Alles bleibt, wie es ist. Such dir etwas aus, dann steht es hier.</li>'}
+let laenge=lies('kueche4-laenge',LAENGE);if(!(laenge>=1&&laenge<=8))laenge=LAENGE;
+const zahlDe=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1});
+// Materialliste zur aktuellen Auswahl: Muster, Name, Text, Preis (null = noch offen), Link, Zusatz
+function liste_(){const l=[],farben=[...new Set(TEILE.map(([t])=>z.f[t]))].filter(k=>k!=='original'),m2=k=>TEILE.reduce((s,[t])=>s+(z.f[t]===k?FLAECHE[t]:0),0);
+  farben.sort((a,b)=>m2(b)-m2(a)).forEach((k,i)=>{const dosen=Math.ceil(m2(k)/LACK.reicht),text=`${wo(k)}, etwa ${zahlDe(m2(k))} m²`;
+    if(!i)l.push([hex(k),SET.name+' in '+name(FARBEN,k),text+'. Lack '+SET.text,SET.preis+(dosen-1)*LACK.preis,SET.link]);
+    else l.push([hex(k),name(FARBEN,k),`${dosen} l Alles-Streichen-Lack für ${text}`,dosen*LACK.preis,lackLink(k)])});
+  const b=BOEDEN.find(b=>b[0]===z.b),g=GRIFFE.find(g=>g[0]===z.g),s=SPUELEN.find(x=>x[0]===z.s),h=HAEHNE.find(x=>x[0]===z.h);
+  if(b[3])l.push([`url(bilder/muster-${b[0]}.jpg)`,'PVC-Boden '+b[1],`${zahlDe(laenge)} m von der ${ROLLE} m breiten Rolle, ${zahlDe(laenge*ROLLE)} m² zu ${euro(b[3])}`,laenge*ROLLE*b[3],b[4],'laenge']);
+  if(g[5])l.push([g[2],'Griffe: '+g[1],g[4]+(g[7]?`, ${STUECK} Stück zu ${euro(g[5])}`:''),g[7]?STUECK*g[5]:g[5],g[6]]);
+  if(g[5]&&!g[7])l.push(['#a7a9a8',GRUND.name,GRUND.text,GRUND.preis,GRUND.link]);
+  for(const[a,x]of[['Spüle: ',s],['Wasserhahn: ',h]])if(x[3])l.push([x[5],a+x[1],x[2],x[3],x[4]]);
+  if(s[3])l.push(['#e9ecec',SILIKON.name,SILIKON.text,SILIKON.preis,SILIKON.link]);
+  return l}
+function korb(){const l=liste_(),summe=l.reduce((s,x)=>s+(x[3]||0),0),offen=l.some(x=>x[3]===null),kurz=Math.round(summe).toLocaleString('de-DE')+'\u00a0€';
+  $('summe').querySelector('b').textContent=kurz;document.querySelector('#tabs .kurz').textContent=kurz;document.querySelector('#tabs [data-t=einkauf]').setAttribute('aria-label','Materialkosten, etwa '+kurz);
+  $('gesamt').innerHTML=`<div>Material zusammen<small>${offen?'ein Preis fehlt noch, ':''}ohne Versand und Handwerker</small></div><b>${euro(summe)}</b>`;
+  $('korb').innerHTML=l.map(([f,n,d,p,u,x])=>`<li><i style="background:${f};background-size:cover"></i><div>${n}<small>${d}</small>${x?`<span class="stell"><button data-l="-1" aria-label="Boden 10 cm kürzer">−</button>Länge ${laenge.toFixed(1).replace('.',',')} m<button data-l="1" aria-label="Boden 10 cm länger">+</button></span><small>Länge aus den Fotos geschätzt, bitte nachmessen</small>`:''}<b>${p===null?'Preis folgt':euro(p)}</b></div>${u?shop(u,n):''}</li>`).join('')||'<li>Alles bleibt, wie es ist. Das kostet nichts.</li>';
+  $('hinweis').textContent=`Preise vom ${STAND}. Flächen sind aus den Fotos gemessen und aufgerundet. Farben und Böden sind am Bildschirm nur angenähert.`}
 function zeichne(){
   const setze=(id,h)=>{const e=$(id),s=e.scrollLeft;e.innerHTML=h;e.scrollLeft=s};
   document.documentElement.style.setProperty('--ton',hex(z.f.spuele));
@@ -218,8 +235,10 @@ function zeichne(){
   const alle=[...GRUPPEN,...TEILE.map(([t,n])=>[n,[t]])];
   setze('teile',alle.map(([n,t],i)=>`<button data-k="${i}" aria-pressed="${t.length===auswahl.length&&t.every(x=>auswahl.includes(x))}">${n}</button>`).join(''));
   setze('farben',FARBEN.map(([k,n])=>`<button data-k="${zahl(FARBEN,k)}" aria-pressed="${auswahl.every(t=>z.f[t]===k)}"><i style="background:${hex(k)}"></i>${n}</button>`).join(''));
-  setze('griffe',GRIFFE.map((g,i)=>`<button data-k="${i}" aria-pressed="${g[0]===z.g}"><i style="background:${g[2]}"></i><span>${g[1]}<small>${g[5]?griffPreis(g):g[3]?'Lack folgt':'kostet nichts'}</small></span></button>`).join(''));
+  setze('griffe',GRIFFE.map((g,i)=>`<button data-k="${i}" aria-pressed="${g[0]===z.g}"><i style="background:${g[2]}"></i><span>${g[1]}<small>${g[5]?griffPreis(g):g[3]?'Preis folgt':'kostet nichts'}</small></span></button>`).join(''));
   setze('boeden',BOEDEN.map(([k,n,,p],i)=>`<button data-k="${i}" aria-pressed="${k===z.b}"><i style="background-image:url(bilder/muster-${k}.jpg)"></i><span>${n}<small>${p?euro(p)+'/m²':'bleibt'}</small></span></button>`).join(''));
+  const auswahlListe=(id,l,k)=>setze(id,l.map((x,i)=>`<button data-k="${i}" aria-pressed="${x[0]===k}"><i style="background:${x[5]||SILBER}"></i><span>${x[1]}<small>${x[3]?euro(x[3]):'bleibt'}</small></span></button>`).join(''));auswahlListe('spuelen',SPUELEN,z.s);auswahlListe('haehne',HAEHNE,z.h);
+  document.querySelector('#tabs [data-t=spuele]').hidden=SPUELEN.length<2&&HAEHNE.length<2;
   setze('vor',VOR.map(([n,v],i)=>`<button data-k="${i}" aria-pressed="${gleich(v,z)}">${n}</button>`).join(''));
   artikel();korb();
   $('b-rueck').disabled=!alt.length;
@@ -234,19 +253,56 @@ klick('teile',i=>{auswahl=[...(i<GRUPPEN.length?GRUPPEN[i][1]:[TEILE[i-GRUPPEN.l
 klick('farben',i=>aendere(()=>auswahl.forEach(t=>z.f[t]=FARBEN[i][0]),ort()));
 klick('griffe',i=>aendere(()=>z.g=GRIFFE[i][0],'front-schub'));
 klick('boeden',i=>aendere(()=>z.b=BOEDEN[i][0],'boden'));
+let zuletzt='s';
+klick('spuelen',i=>{zuletzt='s';aendere(()=>z.s=SPUELEN[i][0],'spuele')});klick('haehne',i=>{zuletzt='h';aendere(()=>z.h=HAEHNE[i][0],'hahn')});
 klick('vor',i=>aendere(()=>z=kopie(VOR[i][1])));
-const gross=an=>{document.body.classList.toggle('gross',an);passe();scrollTo(0,0);(an?$('zu'):$('b-gross')).focus({preventScroll:true})};
-$('b-gross').onclick=()=>gross(true);$('zu').onclick=()=>gross(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('gross'))gross(false)});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(tab==='ideen')liste()}});
+$('summe').onclick=()=>document.querySelector('#tabs [data-t=einkauf]').click();
+$('korb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;laenge=Math.min(8,Math.max(1,Math.round(laenge*10+ +b.dataset.l)/10));schreib('kueche4-laenge',laenge);korb();$('korb').querySelector(`[data-l="${b.dataset.l}"]`)?.focus()});
+// Lupe: ein Foto groß, zoomen mit zwei Fingern, Mausrad, Trackpad, Doppeltippen oder Tasten
+let lNr=-1,lS=1,lX=0,lY=0,lB=1,lH=1,lLauf=0;const lF=$('l-feld'),lC=$('l-bild'),lOffen=()=>!$('lupe').hidden;
+const lMax=()=>Math.max(6,lB?ANSICHTEN[lNr].w*2/lB:6);
+function lSetz(){const W=lF.clientWidth,H=lF.clientHeight,b=lB*lS,h=lH*lS;lX=b<=W?(W-b)/2:Math.min(0,Math.max(W-b,lX));lY=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,lY));lC.style.transform=`translate(${lX}px,${lY}px) scale(${lS})`;$('l-stufe').textContent=Math.round(lS*100)+' %';$('l-minus').disabled=lS<=1;$('l-plus').disabled=lS>=lMax()}
+function lZoom(s,x=lF.clientWidth/2,y=lF.clientHeight/2){s=Math.min(lMax(),Math.max(1,s));lX=x-(x-lX)*s/lS;lY=y-(y-lY)*s/lS;lS=s;lSetz()}
+function lPasse(){const v=ANSICHTEN[lNr],f=feld(v),k=Math.min(lF.clientWidth/f[2],lF.clientHeight/f[3]);lB=f[2]*k;lH=f[3]*k;lC.style.width=lB+'px';lC.style.height=lH+'px';lSetz()}
+async function lZeig(i){lNr=(i+ANSICHTEN.length)%ANSICHTEN.length;const n=++lLauf,v=ANSICHTEN[lNr];lS=1;
+  $('l-wahl').innerHTML=ANSICHTEN.map((a,k)=>`<button data-k="${k}" aria-pressed="${k===lNr}">${a.name}</button>`).join('');lC.setAttribute('aria-label',v.name+' mit der gewählten Kombination');lC.classList.toggle('tag',tag);lPasse();
+  const kl=v.c('unten');lC.width=kl.width;lC.height=kl.height;lC.getContext('2d').drawImage(kl,0,0);
+  try{const f=await male(lC,z,v,feld(v)[2]);if(n===lLauf&&lOffen())f()}catch{}}
+function lAuf(i){fertig();$('lupe').hidden=false;$('app').inert=true;history.pushState({lupe:1},'');lZeig(i);$('l-zu').focus({preventScroll:true})}
+function lZu(){if(!lOffen())return;const i=lNr;lLauf++;$('lupe').hidden=true;$('app').inert=false;lC.width=lC.height=1;ANSICHTEN[i].el.querySelector('.auf').focus({preventScroll:true})}
+addEventListener('popstate',lZu);$('l-zu').onclick=()=>history.back();$('b-gross').onclick=()=>lAuf(0);
+$('l-wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lZeig(+b.dataset.k)});
+$('l-plus').onclick=()=>lZoom(lS*1.6);$('l-minus').onclick=()=>lZoom(lS/1.6);
+lF.addEventListener('wheel',e=>{e.preventDefault();const r=lF.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?16:1);lZoom(lS*Math.exp(-d*(e.ctrlKey?.012:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>{if(lOffen())e.preventDefault()},{passive:false});
+const finger=new Map;let lStart=null,lTipp=0,lWeg=0;
+const lage=()=>{const p=[...finger.values()],m=[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length];return{m,d:p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}};
+lF.addEventListener('pointerdown',e=>{lF.setPointerCapture(e.pointerId);if(!finger.size){lWeg=0;lStart=[e.clientX,e.clientY,performance.now(),1]}finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1)lStart[3]=2;lF.classList.add('zieht')});
+lF.addEventListener('pointermove',e=>{if(!finger.has(e.pointerId))return;const a=lage();finger.set(e.pointerId,[e.clientX,e.clientY]);const b=lage();lWeg+=Math.hypot(b.m[0]-a.m[0],b.m[1]-a.m[1]);lX+=b.m[0]-a.m[0];lY+=b.m[1]-a.m[1];if(a.d&&b.d)lZoom(lS*b.d/a.d,b.m[0],b.m[1]);else lSetz()});
+for(const n of['pointerup','pointercancel'])lF.addEventListener(n,e=>{if(!finger.delete(e.pointerId)||finger.size)return;lF.classList.remove('zieht');if(n==='pointercancel'||lStart[3]>1)return;const dx=e.clientX-lStart[0],dy=e.clientY-lStart[1],t=performance.now();
+  if(lS<=1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&t-lStart[2]<600)return lZeig(lNr+(dx<0?1:-1));
+  if(lWeg<8){if(t-lTipp<320){lTipp=0;lZoom(lS>1.05?1:2.8,e.clientX,e.clientY)}else lTipp=t}});
+addEventListener('keydown',e=>{if(!lOffen())return;const f={Escape:()=>history.back(),ArrowRight:()=>lZeig(lNr+1),ArrowLeft:()=>lZeig(lNr-1),'+':()=>lZoom(lS*1.6),'-':()=>lZoom(lS/1.6),0:()=>lZoom(1)}[e.key];if(f){e.preventDefault();f()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(tab==='ideen'){liste();zeigVorlagen()}}});
 $('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...$('tabs').children],n=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];n.focus();n.click()});
 $('b-rueck').onclick=()=>{if(alt.length){z=alt.pop();zeichne();bild()}};
 $('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')liste();toast(tag?'Tageslicht, angenähert':'Licht wie auf dem Foto')};
 $('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('fotos').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
 $('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0])}while(gleich(n,z));aendere(()=>z=n,wahl(['front-o2','front-spuele','boden']))};
 $('merken').onclick=()=>{if(gemerkt.some(g=>gleich(g,z)))return toast('Hast du schon gemerkt');gemerkt.unshift(kopie(z));schreib('kueche4-varianten',gemerkt);toast('Gemerkt, zu finden unter Ideen');liste()};
-$('teilen').onclick=async()=>{const u=(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z);
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Küche in Farbe',text:'Wie findest du die Küche so?',url:u});return}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(u);toast('Link mit deiner Kombination kopiert')}catch{toast(u)}};
+const adresse=n=>(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z)+(n?'&von='+encodeURIComponent(n):'');
+const sName=()=>{const n=$('s-name').value.trim().slice(0,24);schreib('kueche4-name',n);return n},sText=n=>(n?n+': ':'')+'So würde ich die Küche machen: '+$('satz').textContent;
+const kopiere=async u=>{try{await navigator.clipboard.writeText(u);toast('Link kopiert')}catch{toast(u)}};
+$('teilen').onclick=()=>{$('s-name').value=lies('kueche4-name','')||'';$('schick').showModal()};
+$('s-teilen').onclick=async()=>{const n=sName(),u=adresse(n);if(navigator.share)try{await navigator.share({title:'Küche in Farbe',text:sText(n),url:u});$('schick').close();return}catch(e){if(e.name==='AbortError')return}$('schick').close();kopiere(u)};
+$('s-wa').onclick=()=>{const n=sName();open('https://wa.me/?text='+encodeURIComponent(sText(n)+'\n'+adresse(n)),'_blank','noopener')};
+$('s-mail').onclick=()=>{const n=sName();location.href='mailto:?subject='+encodeURIComponent('Küche in Farbe'+(n?' von '+n:''))+'&body='+encodeURIComponent(sText(n)+'\n\n'+adresse(n))};
+$('s-kopie').onclick=()=>{const n=sName();$('schick').close();kopiere(adresse(n))};
+// Vorlagen aus vorlagen.json: [{"name":"Anna","code":"p-…"}], neue Einträge einfach ergänzen
+let vorlagen=[];fetch('vorlagen.json').then(r=>r.json()).then(l=>{vorlagen=l.map(v=>({name:String(v.name||'').slice(0,24),z:ausCode(v.code)})).filter(v=>v.z);if(tab==='ideen')zeigVorlagen()}).catch(()=>{});
+async function zeigVorlagen(){$('v-block').hidden=!vorlagen.length;$('vorlagen').innerHTML=vorlagen.map((v,i)=>`<div><button class="v" data-k="${i}"><canvas class="${tag?'tag':''}"></canvas><span></span></button></div>`).join('');$('vorlagen').querySelectorAll('span').forEach((s,i)=>s.textContent='von '+vorlagen[i].name);
+  for(const[i,c]of[...$('vorlagen').querySelectorAll('canvas')].entries())try{(await male(c,vorlagen[i].z,ANSICHTEN[0],300))()}catch{}}
+klick('vorlagen',i=>{aendere(()=>z=kopie(vorlagen[i].z));toast('Idee von '+vorlagen[i].name)});
 async function liste(){$('leer').hidden=gemerkt.length>0;
   $('gem').innerHTML=gemerkt.map((s,i)=>{const u=name(FARBEN,s.f.spuele),o=name(FARBEN,s.f.o2);return`<div><button class="v" data-k="${i}" aria-label="Variante ${i+1} öffnen: unten ${u}, oben ${o}, ${name(BOEDEN,s.b)}"><canvas class="${tag?'tag':''}"></canvas><span>${u===o?u:u+", "+o}, ${name(BOEDEN,s.b)}</span></button><button class="weg" data-w="${i}" aria-label="Variante ${i+1} entfernen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('');
   for(const[i,c]of[...$('gem').querySelectorAll('canvas')].entries())try{(await male(c,gemerkt[i],ANSICHTEN[0],300))()}catch{}}
@@ -258,16 +314,16 @@ $('fotos').addEventListener('pointermove',e=>{if(zieht)zieh(e)});for(const n of[
 const p1=document.createElement('canvas');p1.width=p1.height=1;const pg=p1.getContext('2d',{willReadFrequently:true});
 const trifft=async(v,k,datei,x,y)=>{if(!v.e[k])return false;const[l,o,b,h]=v.e[k];if(x<l||y<o||x>=l+b||y>=o+h)return false;const i=await lade(v.ordner+datei);pg.clearRect(0,0,1,1);pg.drawImage(i,l-x,o-y);return pg.getImageData(0,0,1,1).data[3]>90};
 const oeffne=(t,s)=>{tab=t;if(s)auswahl=[s];benutzt();zeichne();if(s)leuchte();const b=$('teile').querySelector('[aria-pressed=true]');if(t==='farbe'&&b){const c=$('teile');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}};
-$('fotos').addEventListener('click',async e=>{if(vgl)return;const el=e.target.closest('.buehne');if(!el)return;if(document.body.classList.contains('gross'))return gross(false);const p=e.target.closest('.punkt')?.dataset.p;if(p)return p==='boden'?oeffne('boden'):oeffne('farbe',p);
+$('fotos').addEventListener('click',async e=>{if(vgl)return;const el=e.target.closest('.buehne');if(!el)return;const lu=e.target.closest('.auf');if(lu)return lAuf(+lu.dataset.v);const p=e.target.closest('.punkt')?.dataset.p;if(p)return p==='boden'?oeffne('boden'):oeffne('farbe',p);
   const v=ANSICHTEN[el.dataset.v],r=el.getBoundingClientRect(),f=feld(v),x=(e.clientX-r.left)/r.width*f[2]+f[0],y=(e.clientY-r.top)/r.height*f[3]+f[1];
-  try{if(await trifft(v,'griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
+  try{if((SPUELEN.length>1||HAEHNE.length>1)&&(await trifft(v,'hahn-alt','hahn-alt.webp',x,y)||await trifft(v,'spuele','spuele-'+SPUELEN.at(-1)[0]+'.webp',x,y)))return oeffne('spuele');if(await trifft(v,'griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
   for(const[t]of TEILE)if(await trifft(v,'front-'+t,`front-${t}.webp`,x,y))return oeffne('farbe',t);
   if(await trifft(v,'boden','boden-sherwood.webp',x,y))return oeffne('boden')}catch{}});
-addEventListener('resize',passe);new ResizeObserver(passe).observe($('pult'));
-addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n)aendere(()=>z=n)});
-zeichne();passe();bild();liste();
+addEventListener('resize',()=>{passe();if(lOffen())lPasse()});new ResizeObserver(passe).observe($('pult'));
+addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n){aendere(()=>z=n);if(von())toast('Idee von '+von())}});
+zeichne();passe();bild();liste();$('v-block').hidden=true;if(ausCode(location.hash)&&von())toast('Idee von '+von());
 ANSICHTEN.forEach(async v=>{try{(await male(v.c('alt'),HEUTE,v))()}catch{}});
 // Übrige Bilder leise vorladen, damit der erste Wechsel sofort kommt
-setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>k!=='boden'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);
+setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>/^front-/.test(k)||GRIFFE.some(g=>g[3]&&k==='griffe-'+g[3])||k==='griffe-silber'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);
 }
 </script></body></html>
