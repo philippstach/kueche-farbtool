@@ -17,7 +17,11 @@ const STUECK=14;
 const SILBER='linear-gradient(#f4f4f2,#a9aaa8 45%,#d9dad8 55%,#80817f)',SCHWARZ='linear-gradient(#302e2e,#232222)',GRAU='linear-gradient(#7a7c7e,#66686a)';
 const GRIFFE=[['silber','Deine Griffe',SILBER,null,'bleiben, wie sie sind'],
 ['grau','Deine in Grau matt',GRAU,'grau','Sprühlack Maston ONE Staubgrau matt, RAL 7037, 400 ml',9.95,'https://www.hornbach.de/p/spruehlack-maston-one-matt-ral-7037-staubgrau-400-ml/10309096/'],
-['schwarz','Deine in Schwarz matt',SCHWARZ,'schwarz','Sprühlack Maston ONE matt, RAL 9005, 400 ml',9.95,'https://www.hornbach.de/p/spruehlack-maston-one-matt-schwarz-400-ml/6005600/']];
+['schwarz','Deine in Schwarz matt',SCHWARZ,'schwarz','Sprühlack Maston ONE matt, RAL 9005, 400 ml',9.95,'https://www.hornbach.de/p/spruehlack-maston-one-matt-schwarz-400-ml/6005600/'],
+['zamak','Bügelgriff schwarz',SCHWARZ,'zamak','172 x 14 x 26 mm, Lochabstand 160 mm, Hornbach',5.95,'https://www.hornbach.de/p/moebelgriff-buegelgriff-metall-zamak-schwarz-172x14x26-mm-lochabstand-160-mm/10262084/',true],
+['edge','FormLine Edge Edelstahl','linear-gradient(#e6e5e2,#b9b7b3)','edge','175 x 15 x 35 mm, Lochabstand 160 mm, OBI',3.5,'https://www.obi.de/p/2191158998771/sotech-moebelgriff-formline-edge-ba-160mm-edelstahl',true],
+['blackline','Blackline schmal schwarz','linear-gradient(#343232,#1b1a1a)','blackline','170 x 10 x 28 mm, Lochabstand 160 mm, OBI',2.22,'https://www.obi.de/p/2191158987607/sotech-moebelgriff-blackline-i-ba-160-mm-schwarz-matt',true],
+['goldbreit','Griff gold geriffelt','linear-gradient(#e0bd6c,#a67c28)','goldbreit','168 x 16 x 40 mm, Lochabstand 160 mm, Hornbach',9.25,'https://www.hornbach.de/p/moebelgriff-alu-metall-gold-lxbxh-168-16-40-mm-lochabstand-160-mm/12382381/',true]];
 
 // Zubehör, das automatisch dazukommt
 const GRUND={name:'Metallgrundierung für die Griffe',text:'Maston Haftgrund Spray, 400 ml, reicht für alle Griffe',preis:13.95,link:'https://www.hornbach.de/p/spruehlack-maston-grundierung-alu-zink-grau-400-ml/6005692/'};
@@ -30,7 +34,11 @@ const BOEDEN=[['alt','Alter Boden','bleibt, wie er ist'],
 ['helsinki','Helsinki beige','Dielen 16,6 x 100 cm, 2 m breit',8.95,'https://www.hornbach.de/p/pvc-boden-helsinki-holzdielenoptik-beige-fb536-dielen-16-6x100-cm-200-cm-breit-meterware/10557810/'],
 ['jackson','Jackson Sweet Oak','Dielen 18 x 150 cm, 2 m breit',12.95,'https://www.hornbach.de/p/pvc-boden-jackson-holzdielenoptik-sweet-oak-fb627m-dielen-18x150-cm-200-cm-breit-meterware/10452437/'],
 ['terni','Terni grau','Dielen 20 x 150 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-terni-holzdielenoptik-grau-fb592-dielen-20x150-cm-200-cm-breit-meterware/10580380/'],
-['fisch','Terni Fischgrät','Stäbe 8 x 24 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-terni-fischgraet-optik-braun-fb585-dielen-8x24-cm-200-cm-breit-meterware/10580374/']];
+['fisch','Terni Fischgrät','Stäbe 8 x 24 cm, 2 m breit',11.95,'https://www.hornbach.de/p/pvc-boden-terni-fischgraet-optik-braun-fb585-dielen-8x24-cm-200-cm-breit-meterware/10580374/'],
+['whiteoak','Sherwood White Oak','Helles Beige, nur im Bauhaus-Markt, 2 m breit',12.95,'https://www.bauhaus.info/vinyl-auslegeware/beauflor-pvc-boden-meterware-sherwood/p/22723693'],
+['agedoak','Novo Aged Oak grau','2,4 mm dick, nur im Bauhaus-Markt, 2 m breit',9.95,'https://www.bauhaus.info/vinyl-auslegeware/pvc-bodenbelag-meterware-novo/p/26990958'],
+['antique','Atlantic Antique Oak','1,9 mm dick, nur im Bauhaus-Markt, 2 m breit',8.49,'https://www.bauhaus.info/vinyl-auslegeware/beauflor-pvc-boden-meterware-atlantic/p/26983967'],
+['taipeh','Taipeh Stabparkett hell','2,8 mm dick, toom, Preis von Oktober, 2 m breit',11.99,'https://toom.de/p/cv-bodenbelag-taipeh-meterware-stabparkettoptik-hell-breite-2-m/10451997']];
 
 // Spülen und Wasserhähne: Schlüssel, Name, Hinweis, Preis, Link, Farbe für das Muster. Solange nur „alt“ drinsteht, zeigt das Tool keinen Reiter dafür.
 const SPUELEN=[['alt','Deine Spüle','bleibt, wie sie ist']];
