@@ -35,9 +35,8 @@ svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #pult{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 6px}
 h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;letter-spacing:-.025em}
 #satz{margin:0;font-size:15px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
-#tabs button{flex:1 1 auto;white-space:nowrap;background:none;border:0;color:var(--mut);font:600 15px Familjen,system-ui,sans-serif;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0}
-@media(max-width:359px){#tabs button{font-size:14px}}
+#tabs{container-type:inline-size;display:flex;gap:4px;border-bottom:1px solid var(--line)}
+#tabs button{flex:1 1 auto;white-space:nowrap;background:none;border:0;color:var(--mut);font:600 14px Familjen,system-ui,sans-serif;font-size:clamp(11px,calc((100cqw - 24px)/22.8),17px);min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0}
 #tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #felder{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 -6px;padding:6px}
 .feld[hidden]{display:none}
@@ -52,13 +51,12 @@ h1{font-size:clamp(30px,2.9vw,46px);line-height:1;margin:0;font-weight:700;lette
 .metall{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
 .metall button{border:1px solid var(--line);background:var(--fl);border-radius:12px;color:var(--ink);font:500 15px Familjen,system-ui,sans-serif;padding:16px 8px 11px;display:grid;gap:12px;justify-items:center;align-content:space-between;cursor:pointer;line-height:1.2}.metall small,.toepfe small{display:block;color:var(--mut);font-size:13px;font-weight:500}
 .metall i{width:70%;max-width:88px;height:15px;border-radius:3px;box-shadow:0 7px 8px rgb(0 0 0/.35)}
-.ab{margin-top:18px}
 .metall.foto button{padding:6px 6px 10px;gap:8px}.metall.foto i{width:100%;max-width:none;height:auto;aspect-ratio:2/1;border-radius:7px;box-shadow:none;background:center/cover}
 #haehne i{aspect-ratio:4/3}
 .metall [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px;margin-top:4px}
+.gem{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:16px 12px}.gem b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:3px}.gem [aria-pressed=true] canvas{outline:2px solid var(--ink);outline-offset:2px}#mitmachen{color:var(--mut);margin:18px 0 0}
 .gem div{position:relative}.gem button.v{border:0;padding:0;background:none;width:100%;cursor:pointer;color:var(--mut);font:500 13px/1.2 Familjen,system-ui,sans-serif;text-align:left}
-.gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:6px;aspect-ratio:3/4}
+.gem canvas{width:100%;display:block;border-radius:10px;margin-bottom:8px;aspect-ratio:5/4;object-fit:cover;object-position:50% 62%}
 
 h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #artikel{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:5px 6px 5px 14px;border-radius:14px;background:var(--fl);font-size:15px;line-height:1.2}
@@ -87,7 +85,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 }
 @media(min-width:640px) and (min-height:600px) and (min-aspect-ratio:1/1){#leiste{flex-wrap:wrap;gap:8px;justify-content:flex-start}#tun{display:flex;gap:8px;flex:1 0 100%}}
 @media(min-width:900px) and (min-height:600px) and (min-aspect-ratio:1/1){
-#pult{gap:14px}#pult h1{display:block}#satz{-webkit-line-clamp:3;font-size:16px;color:var(--mut)}#tabs button{font-size:16px}
+#pult{gap:14px}#pult h1{display:block}#satz{-webkit-line-clamp:3;font-size:16px;color:var(--mut)}
 }
 #kopf{display:flex;gap:12px;align-items:center;justify-content:space-between}#satz{flex:1}
 #summe{flex:none;border:1px solid var(--line);background:var(--fl);color:var(--ink);border-radius:14px;min-height:46px;padding:4px 14px;font:inherit;line-height:1.1;text-align:right;cursor:pointer}#summe small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}#summe b,#gesamt b{font-size:20px;font-variant-numeric:tabular-nums}
@@ -106,12 +104,13 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <div id="app">
 <div id="fotos"></div>
 <div id="pult"><h1>Küche in Farbe</h1><div id="kopf"><p id="satz" aria-live="polite"></p><button id="summe" aria-label="Materialkosten aufschlüsseln"><small>Material ca.</small><b></b></button></div>
-<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="ideen">Ideen</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="hahn">Hahn</button><button role="tab" data-t="ideen">Vorschläge</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
 <div id="felder"><section class="feld" id="f-farbe"><div class="chips" id="teile"></div><div class="toepfe" id="farben"></div></section>
 <section class="feld" id="f-griffe"><div class="metall" id="griffe"></div></section>
 <section class="feld" id="f-boden"><div class="toepfe breit" id="boeden"></div></section>
-<section class="feld" id="f-spuele"><h2>Spüle</h2><div class="metall foto" id="spuelen"></div><h2 class="ab">Wasserhahn</h2><div class="metall foto" id="haehne"></div></section>
-<section class="feld" id="f-ideen"><div class="chips" id="vor"></div><div id="v-block"><h2>Vorlagen</h2><div class="gem" id="vorlagen"></div></div></section>
+<section class="feld" id="f-spuele"><div class="metall foto" id="spuelen"></div></section>
+<section class="feld" id="f-hahn"><div class="metall foto" id="haehne"></div></section>
+<section class="feld" id="f-ideen"><div class="gem" id="vorlagen"></div><p id="mitmachen">Dein Vorschlag fehlt? Stell dir deine Küche zusammen und tippe auf „Teilen“.</p></section>
 <section class="feld" id="f-einkauf"><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
 <div id="artikel"></div>
 <div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos öffnen und zoomen" title="Fotos öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
@@ -119,9 +118,9 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <div id="lupe" role="dialog" aria-modal="true" aria-label="Foto groß" hidden><div id="l-feld"><canvas id="l-bild" role="img"></canvas></div>
 <div id="l-oben"><div class="chips" id="l-wahl"></div><button class="rund" id="l-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="l-unten"><button class="rund" id="l-minus" aria-label="Verkleinern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="l-stufe" aria-live="polite">100 %</span><button class="rund" id="l-plus" aria-label="Vergrößern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
-<dialog id="schick" aria-labelledby="s-titel"><form method="dialog"><h2 id="s-titel">Deine Küche teilen</h2><p>Mit deinem Namen kommt deine Idee als Vorlage auf diese Seite, sobald Philipp sie eingetragen hat. Schick ihm dafür den Link.</p><label for="s-name">Dein Name</label><input id="s-name" maxlength="24" autocomplete="given-name" placeholder="z. B. Anna"><div class="reihe"><button type="button" class="btn voll" id="s-teilen">An Philipp schicken</button><button type="button" class="btn" id="s-wa">WhatsApp</button><button type="button" class="btn" id="s-mail">Mail</button><button type="button" class="btn" id="s-kopie">Link kopieren</button></div><button class="rund" id="s-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
+<dialog id="schick" aria-labelledby="s-titel"><form method="dialog"><h2 id="s-titel">Deine Küche teilen</h2><p>Mit deinem Namen kommt deine Küche unter „Vorschläge“ auf diese Seite, sobald Philipp sie eingetragen hat. Schick ihm dafür den Link.</p><label for="s-name">Dein Name</label><input id="s-name" maxlength="24" autocomplete="given-name" placeholder="z. B. Anna"><div class="reihe"><button type="button" class="btn voll" id="s-teilen">An Philipp schicken</button><button type="button" class="btn" id="s-wa">WhatsApp</button><button type="button" class="btn" id="s-mail">Mail</button><button type="button" class="btn" id="s-kopie">Link kopieren</button></div><button class="rund" id="s-zu" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
 <div id="toast" role="status"></div>
-<script src="artikel.js?v=6"></script>
+<script src="artikel.js?v=7"></script>
 <script>
 {
 // Fotos: je Ansicht Ordner, Größe, Lage der Ebenen. Alle Ansichten sind immer gleichzeitig zu sehen.
@@ -139,7 +138,8 @@ const GRUPPEN=[['Alle unten',UNTEN],['Alle oben',OBEN],['Alles',[...OBEN,...UNTE
 const mach=(u,o,b,g,mehr={})=>{const f={};UNTEN.forEach(t=>f[t]=u);OBEN.forEach(t=>f[t]=o);f.sockel='original';Object.assign(f,mehr);return{f,b,g,s:'alt',h:'alt'}};
 const WS='weiss-mit-schmelz';
 const HEUTE=mach('original','original','alt','silber');
-const VOR=[['Taubenblau',mach('blau-mit-nebel',WS,'sherwood','schwarz')],['Salbei',mach('gruen-mit-salbei',WS,'sherwood','schwarz')],['Dunkelgrün',mach('gruen-mit-wald',WS,'fisch','silber')],['Jeansblau',mach('blau-mit-jeans',WS,'jackson','edge')],['Kaschmir rundum',mach('beige-mit-kaschmir','beige-mit-kaschmir','sherwood','schwarz')],['Moosgrün',mach('gruen-mit-moos','weiss-mit-vanille','antique','goldbreit')],['So ist es heute',HEUTE]];
+// Startbild beim ersten Besuch: der Vorschlag von Philipp
+const START='p-ccckkkkkkkk-1-5-3-5';
 const PAARE=[['blau-mit-nebel',WS],['blau-mit-nebel','blau-mit-nebel'],['blau-mit-jeans',WS],['blau-mit-jeans','blau-mit-daemmerung'],['blau-mit-daemmerung',WS],['blau-mit-brise','weiss-mit-seide'],['gruen-mit-salbei',WS],['gruen-mit-salbei','gruen-mit-salbei'],['gruen-mit-wald',WS],['gruen-mit-wald','beige-mit-kaschmir'],['gruen-mit-wald','gruen-mit-salbei'],['gruen-mit-moos','weiss-mit-vanille'],['gruen-mit-matcha','weiss-mit-vanille'],['beige-mit-kaschmir',WS],['beige-mit-milchkaffee','weiss-mit-seide'],['grau-mit-leinen',WS],['grau-mit-platin',WS],['grau-mit-schwarz',WS],['grau-mit-schwarz','grau-mit-leinen'],['schwarz-mit-schwarz',WS],['schwarz-mit-schwarz','grau-mit-platin']];
 // Spüle und Hahn, die Philipp zusammen gefallen
 const BECKEN=[['alt','alt'],['rigil','nova'],['cascadaschwarz','nova'],['cascadaweiss','kalani']];
@@ -150,7 +150,7 @@ const code=z=>'p-'+TEILE.map(([t])=>zahl(FARBEN,z.f[t]).toString(36)).join('')+'
 const ausCode=h=>{const m=/^#?p-([0-9a-z]{11})-([0-9a-z])-([0-9a-z])(?:-([0-9a-z])-([0-9a-z]))?(?:&von=[^&]*)?$/.exec(h||'');if(!m)return null;const f={};[...m[1]].forEach((c,i)=>f[TEILE[i][0]]=FARBEN[parseInt(c,36)]?.[0]);const z={f,b:BOEDEN[parseInt(m[2],36)]?.[0],g:GRIFFE[parseInt(m[3],36)]?.[0],s:SPUELEN[parseInt(m[4]||'0',36)]?.[0],h:HAEHNE[parseInt(m[5]||'0',36)]?.[0]};return gueltig(z)?z:null};
 const von=()=>{try{return decodeURIComponent(/&von=([^&]*)/.exec(location.hash)?.[1]||'').slice(0,24)}catch{return''}};
 const ganz=z=>z&&{s:'alt',h:'alt',...z};
-let z=ausCode(location.hash)||ganz(lies('kueche4-stand',null));if(!gueltig(z))z=kopie(VOR[0][1]);
+let z=ausCode(location.hash)||ganz(lies('kueche4-stand',null));if(!gueltig(z))z=ausCode(START);
 let auswahl=[...UNTEN],alt=[],tag=false,vgl=false,tab='farbe',gezeigt=false,laufend=[],lauf=0;
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 const bilder={},lade=n=>bilder[n]??=new Promise((ok,nein)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{delete bilder[n];nein(Error(n))};i.src=n});
@@ -200,8 +200,6 @@ async function bild(k){const n=++lauf;try{const erst=!gezeigt,f=await Promise.al
 async function leuchte(){if(ruhig.matches)return;for(const v of ANSICHTEN)try{const s=auswahl.filter(t=>v.e['front-'+t]),im=await Promise.all(s.map(t=>lade(v.ordner+`front-${t}.webp`))),c=v.c('schein'),f=feld(v);c.width=f[2]/3;c.height=f[3]/3;const x=c.getContext('2d');x.scale(1/3,1/3);x.translate(-f[0],-f[1]);
   s.forEach((t,i)=>{const[l,o,b,h]=v.e['front-'+t];x.drawImage(maske(im[i],b,h,'#fff'),l,o)});c.animate([{opacity:.55},{opacity:0}],{duration:650,easing:'ease-out'})}catch{}}
 const gleich=(a,b)=>code(a)===code(b);
-// Farbideen lassen Spüle und Hahn, wie sie gewählt sind. Nur „So ist es heute“ setzt alles zurück.
-const idee=v=>v===HEUTE?kopie(v):{...kopie(v),s:z.s,h:z.h};
 const eine=l=>{const n=[...new Set(l.map(t=>name(FARBEN,z.f[t])))];return n.length>2?'bunt gemischt':n.join(' und ')};
 const gruppe=()=>GRUPPEN.find(g=>g[1].length===auswahl.length&&g[1].every(t=>auswahl.includes(t)))?.[0];
 let toastZeit;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('an');clearTimeout(toastZeit);toastZeit=setTimeout(()=>$('toast').classList.remove('an'),2600)};
@@ -212,7 +210,7 @@ const shop=(u,n)=>`<a class="shop" href="${u}" target="_blank" rel="noopener nor
 function artikel(){let n,d,u;
   if(tab==='farbe'){const k=z.f[auswahl[0]];if(!auswahl.every(t=>z.f[t]===k)){n='Verschiedene Farben';d='Alle Töne stehen unter Kosten'}else if(k==='original'){n='Front bleibt, wie sie ist';d='Such dir unten einen Ton aus'}else{n=name(FARBEN,k);d='Lack 1 l, '+euro(LACK.preis);u=lackLink(k)}}
   if(tab==='griffe'){const g=GRIFFE.find(g=>g[0]===z.g);n=g[1];d=g[4]+(g[5]?', '+griffPreis(g):'');u=g[6]}
-  if(tab==='spuele'){const s=SPUELEN.find(x=>x[0]===z.s),h=HAEHNE.find(x=>x[0]===z.h),x=zuletzt==='h'?h:s;n=x[1];d=x[2]+(x[3]?', '+euro(x[3]):'');u=x[4]}
+  if(tab==='spuele'||tab==='hahn'){const x=tab==='hahn'?HAEHNE.find(x=>x[0]===z.h):SPUELEN.find(x=>x[0]===z.s);n=x[1];d=x[2]+(x[3]?', '+euro(x[3]):'');u=x[4]}
   if(tab==='boden'){const b=BOEDEN.find(b=>b[0]===z.b);n=b[1];d=b[2]+(b[3]?', '+euro(b[3])+'/m²':'');u=b[4]}
   $('artikel').hidden=!n;$('artikel').innerHTML=n?`<div>${n}<small>${d}</small></div>${u?shop(u,n):''}`:''}
 let laenge=lies('kueche4-laenge',LAENGE);if(!(laenge>=1&&laenge<=8))laenge=LAENGE;
@@ -245,8 +243,8 @@ function zeichne(){
   setze('griffe',GRIFFE.map((g,i)=>`<button data-k="${i}" aria-pressed="${g[0]===z.g}"><i style="background:${g[2]}"></i><span>${g[1]}<small>${g[5]?griffPreis(g):g[3]?'Preis folgt':'kostet nichts'}</small></span></button>`).join(''));
   setze('boeden',BOEDEN.map(([k,n,,p],i)=>`<button data-k="${i}" aria-pressed="${k===z.b}"><i style="background-image:url(bilder/muster-${k}.jpg)"></i><span>${n}<small>${p?euro(p)+'/m²':'bleibt'}</small></span></button>`).join(''));
   const auswahlListe=(id,l,k,art)=>setze(id,l.map((x,i)=>`<button data-k="${i}" aria-pressed="${x[0]===k}"><i style="background-image:url(bilder/muster-${art}-${x[0]}.jpg)"></i><span>${x[1]}<small>${x[3]?euro(x[3]):'bleibt'}</small></span></button>`).join(''));auswahlListe('spuelen',SPUELEN,z.s,'spuele');auswahlListe('haehne',HAEHNE,z.h,'hahn');
-  document.querySelector('#tabs [data-t=spuele]').hidden=SPUELEN.length<2&&HAEHNE.length<2;
-  setze('vor',VOR.map(([n,v],i)=>`<button data-k="${i}" aria-pressed="${gleich(idee(v),z)}">${n}</button>`).join(''));
+  
+  $('vorlagen').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',gleich(vorlagen[i].z,z)));
   artikel();korb();
   $('b-rueck').disabled=!alt.length;
   $('b-tag').setAttribute('aria-pressed',tag);$('b-vgl').setAttribute('aria-pressed',vgl);$('fotos').classList.toggle('tag',tag);$('fotos').classList.toggle('vgl',vgl);
@@ -260,9 +258,7 @@ klick('teile',i=>{auswahl=[...(i<GRUPPEN.length?GRUPPEN[i][1]:[TEILE[i-GRUPPEN.l
 klick('farben',i=>aendere(()=>auswahl.forEach(t=>z.f[t]=FARBEN[i][0]),ort()));
 klick('griffe',i=>aendere(()=>z.g=GRIFFE[i][0],'front-schub'));
 klick('boeden',i=>aendere(()=>z.b=BOEDEN[i][0],'boden'));
-let zuletzt='s';
-klick('spuelen',i=>{zuletzt='s';aendere(()=>z.s=SPUELEN[i][0],'spuele')});klick('haehne',i=>{zuletzt='h';aendere(()=>z.h=HAEHNE[i][0],'hahn')});
-klick('vor',i=>aendere(()=>z=idee(VOR[i][1])));
+klick('spuelen',i=>aendere(()=>z.s=SPUELEN[i][0],'spuele'));klick('haehne',i=>aendere(()=>z.h=HAEHNE[i][0],'hahn'));
 $('summe').onclick=()=>document.querySelector('#tabs [data-t=einkauf]').click();
 $('korb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;laenge=Math.min(8,Math.max(1,Math.round(laenge*10+ +b.dataset.l)/10));schreib('kueche4-laenge',laenge);korb();$('korb').querySelector(`[data-l="${b.dataset.l}"]`)?.focus()});
 // Lupe: ein Foto groß, zoomen mit zwei Fingern, Mausrad, Trackpad, Doppeltippen oder Tasten
@@ -306,9 +302,10 @@ $('s-mail').onclick=()=>{const n=sName();location.href='mailto:?subject='+encode
 $('s-kopie').onclick=()=>{const n=sName();$('schick').close();kopiere(adresse(n))};
 // Vorlagen aus vorlagen.json: [{"name":"Anna","code":"p-…"}], neue Einträge einfach ergänzen
 let vorlagen=[];fetch('vorlagen.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>{vorlagen=l.map(v=>({name:String(v.name||'').slice(0,24),z:ausCode(v.code)})).filter(v=>v.z);if(tab==='ideen')zeigVorlagen()}).catch(()=>{});
-async function zeigVorlagen(){$('v-block').hidden=!vorlagen.length;$('vorlagen').innerHTML=vorlagen.map((v,i)=>`<div><button class="v" data-k="${i}"><canvas class="${tag?'tag':''}"></canvas><span></span></button></div>`).join('');$('vorlagen').querySelectorAll('span').forEach((s,i)=>s.textContent='von '+vorlagen[i].name);
+async function zeigVorlagen(){$('vorlagen').innerHTML=vorlagen.map((v,i)=>`<div><button class="v" data-k="${i}"><canvas class="${tag?'tag':''}"></canvas><b></b><span></span></button></div>`).join('');
+  $('vorlagen').querySelectorAll('button').forEach((b,i)=>{const v=vorlagen[i],f=l=>[...new Set(l.map(t=>name(FARBEN,v.z.f[t])))],a=[...new Set([...f(UNTEN),...f(OBEN)])];b.setAttribute('aria-pressed',gleich(v.z,z));b.querySelector('b').textContent='von '+v.name;b.querySelector('span').textContent=(a.length>3?'Bunt gemischt':a.join(', '))+', '+name(BOEDEN,v.z.b)});
   for(const[i,c]of[...$('vorlagen').querySelectorAll('canvas')].entries())try{(await male(c,vorlagen[i].z,ANSICHTEN[0],300))()}catch{}}
-klick('vorlagen',i=>{aendere(()=>z=kopie(vorlagen[i].z));toast('Idee von '+vorlagen[i].name)});
+klick('vorlagen',i=>{aendere(()=>z=kopie(vorlagen[i].z));toast('Vorschlag von '+vorlagen[i].name)});
 // Antippen im Bild, Regler ziehen
 let zieht=null;const zieh=e=>{const r=zieht.getBoundingClientRect();$('fotos').style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
 $('fotos').addEventListener('pointerdown',e=>{const b=e.target.closest('.buehne');if(vgl&&b){zieht=b;b.setPointerCapture(e.pointerId);zieh(e)}});
@@ -318,12 +315,12 @@ const trifft=async(v,k,datei,x,y)=>{if(!v.e[k])return false;const[l,o,b,h]=v.e[k
 const oeffne=(t,s)=>{tab=t;if(s)auswahl=[s];benutzt();zeichne();if(s)leuchte();const b=$('teile').querySelector('[aria-pressed=true]');if(t==='farbe'&&b){const c=$('teile');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}};
 $('fotos').addEventListener('click',async e=>{if(vgl)return;const el=e.target.closest('.buehne');if(!el)return;const lu=e.target.closest('.auf');if(lu)return lAuf(+lu.dataset.v);const p=e.target.closest('.punkt')?.dataset.p;if(p)return p==='boden'?oeffne('boden'):oeffne('farbe',p);
   const v=ANSICHTEN[el.dataset.v],r=el.getBoundingClientRect(),f=feld(v),x=(e.clientX-r.left)/r.width*f[2]+f[0],y=(e.clientY-r.top)/r.height*f[3]+f[1];
-  try{if((SPUELEN.length>1||HAEHNE.length>1)&&(await trifft(v,'hahn-alt','hahn-alt.webp',x,y)||await trifft(v,'spuele','spuele-'+SPUELEN.at(-1)[0]+'.webp',x,y)))return oeffne('spuele');if(await trifft(v,'griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
+  try{if(z.h==='alt'?await trifft(v,'hahn-alt','hahn-alt.webp',x,y):await trifft(v,'hahn','hahn-'+z.h+'.webp',x,y))return oeffne('hahn');if(await trifft(v,'spuele','spuele-'+SPUELEN.at(-1)[0]+'.webp',x,y))return oeffne('spuele');if(await trifft(v,'griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
   for(const[t]of TEILE)if(await trifft(v,'front-'+t,`front-${t}.webp`,x,y))return oeffne('farbe',t);
   if(await trifft(v,'boden','boden-sherwood.webp',x,y))return oeffne('boden')}catch{}});
 addEventListener('resize',()=>{passe();if(lOffen())lPasse()});new ResizeObserver(passe).observe($('pult'));
-addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n){aendere(()=>z=n);if(von())toast('Idee von '+von())}});
-zeichne();passe();bild();$('v-block').hidden=true;if(ausCode(location.hash)&&von())toast('Idee von '+von());
+addEventListener('hashchange',()=>{const n=ausCode(location.hash);if(n){aendere(()=>z=n);if(von())toast('Vorschlag von '+von())}});
+zeichne();passe();bild();if(ausCode(location.hash)&&von())toast('Vorschlag von '+von());
 ANSICHTEN.forEach(async v=>{try{(await male(v.c('alt'),HEUTE,v))()}catch{}});
 // Übrige Bilder leise vorladen, damit der erste Wechsel sofort kommt
 setTimeout(()=>{for(const v of ANSICHTEN)for(const n of[...Object.keys(v.e).filter(k=>/^front-/.test(k)||GRIFFE.some(g=>g[3]&&k==='griffe-'+g[3])||k==='griffe-silber'),...(v.e.boden?BOEDEN.slice(1).map(b=>'boden-'+b[0]):[]),...(v.e.spuele?[...SPUELEN.slice(1).map(s=>'spuele-'+s[0]),...HAEHNE.slice(1).map(h=>'hahn-'+h[0]),'hahn-weg','hahn-alt']:[])])lade(v.ordner+n+'.webp').catch(()=>{})},1200);

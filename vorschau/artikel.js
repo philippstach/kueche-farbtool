@@ -42,7 +42,7 @@ const BOEDEN=[['alt','Alter Boden','bleibt, wie er ist'],
 ['antique','Atlantic Antique Oak','1,9 mm dick, nur im Bauhaus-Markt, 2 m breit',8.49,'https://www.bauhaus.info/vinyl-auslegeware/beauflor-pvc-boden-meterware-atlantic/p/26983967'],
 ['taipeh','Taipeh Stabparkett hell','2,8 mm dick, toom, Preis von Oktober, 2 m breit',11.99,'https://toom.de/p/cv-bodenbelag-taipeh-meterware-stabparkettoptik-hell-breite-2-m/10451997']];
 
-// Spülen und Wasserhähne: Schlüssel, Name, Hinweis, Preis, Link, Farbe für das Muster. Solange nur „alt“ drinsteht, zeigt das Tool keinen Reiter dafür.
+// Spülen und Wasserhähne: Schlüssel, Name, Hinweis, Preis, Link, Farbe für das Muster.
 const SPUELEN=[['alt','Deine Spüle','bleibt, wie sie ist'],
 ['rigil','Centa Rigil Edelstahl','außen 86 x 43,5 cm, mit Hahnloch, Hornbach',39.95,'https://www.hornbach.de/p/centa-spuele-rigil-860-x-435-mm-edelstahl/12209466/',SILBER],
 ['cascadaweiss','Cascada 40 Granit weiß','außen 86 x 43,5 cm, Siphon dabei, Kaufland. Vor dem Kauf prüfen, ob das Becken rechts geht',133.89,'https://www.kaufland.de/product/551289763/','linear-gradient(#f6f5f2,#e3e1dc)'],
