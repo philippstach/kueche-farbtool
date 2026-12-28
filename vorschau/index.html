@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Familjen,syst
 .farbbild{position:absolute;inset:0}
 .schein,.alt,.griff{pointer-events:none}.schein{opacity:0}
 .alt,.griff,.wort{visibility:hidden}.vgl .alt,.vgl .griff,.vgl .wort{visibility:visible}
-.alt{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.vgl .buehne{touch-action:none;cursor:ew-resize}
+.alt{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.vgl .buehne{cursor:ew-resize}
 .griff{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
 .griff::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%231d2426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 16l-7 7 7 7M28 16l7 7-7 7'/%3E%3C/svg%3E")}
 .wort{position:absolute;bottom:8px;background:rgb(0 0 0/.66);padding:3px 9px;border-radius:20px;font-size:13px;pointer-events:none}
@@ -98,11 +98,26 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 #l-oben{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));pointer-events:none}#l-oben>*{pointer-events:auto}#l-wahl{margin:0;padding:0}#l-wahl button{background:rgb(16 20 21/.78)}#l-wahl [aria-pressed=true]{background:#fff}#l-oben .rund,#l-unten .rund{background:rgb(16 20 21/.78)}
 #l-unten{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px}#l-stufe{min-width:62px;text-align:center;background:rgb(16 20 21/.78);border-radius:20px;padding:6px 4px;font-variant-numeric:tabular-nums}
 #schick{border:0;border-radius:20px;background:#fff;color:#1d2426;padding:22px;width:min(420px,calc(100vw - 24px));font:inherit}#schick::backdrop{background:rgb(0 0 0/.6)}#schick h2{font-size:22px;margin:0 44px 8px 0}#schick p{margin:0 0 14px;color:#4a5557}#schick label{font-weight:600}#schick input{display:block;width:100%;font:inherit;font-size:17px;min-height:46px;margin:6px 0 14px;padding:0 14px;border:1px solid #879396;border-radius:12px;background:#fff;color:inherit}#schick .reihe{display:flex;flex-wrap:wrap;gap:8px}#schick .btn{color:inherit;border-color:#879396;flex:1 1 auto}#schick .voll{flex:1 0 100%;background:#1d2426;color:#fff;min-height:48px}#schick .rund{position:absolute;right:14px;top:14px;background:none;color:inherit}#schick :focus-visible{outline-color:#1d2426}
+#mini,#satz2,#mass{display:none}
+/* Hochformat (Handy): die ganze Seite scrollt, Fotos laufen klein mit, Reiter und Knöpfe bleiben stehen */
+@media not all and (min-width:640px) and (min-aspect-ratio:1/1){
+html,body{height:auto}body{overflow:visible}
+#app{height:auto;min-height:100vh;min-height:100svh;padding-bottom:0}
+#pult{flex:1 0 auto;gap:0}#kopf,#artikel{display:none}
+#tabs{position:sticky;top:var(--mini,100px);z-index:2;background:var(--bg);margin:0 -14px;padding:0 14px;transition:background .7s}
+#tabs button{min-height:48px}#tabs .lang{display:block;line-height:1.1}#tabs .kurz{display:block;font-size:12px;line-height:1.1;margin-top:2px;color:var(--ink)}
+#felder{flex:1 0 auto;overflow:visible;padding:14px 6px 24px;min-height:calc(100vh - var(--mini,100px) - 111px);min-height:calc(100svh - var(--mini,100px) - 111px)}
+#leiste{position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0 -14px;padding:8px 14px max(8px,env(safe-area-inset-bottom));transition:background .7s}
+#mini{position:fixed;z-index:3;top:0;left:0;right:0;height:var(--mini,100px);padding:8px 8px 4px;display:flex;justify-content:center;gap:6px;background:var(--bg);visibility:hidden}
+#mini.an{visibility:visible}#mini button{flex:none;height:100%;border:0;padding:0;background:none;border-radius:8px;overflow:hidden;cursor:pointer}#mini canvas{display:block;width:100%;height:100%}#mini.tag canvas{filter:url(#tag)}
+#f-einkauf #satz2{display:block;margin:0 0 14px;line-height:1.35}#mass{display:block;position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden}
+}
+@media(max-height:599px){#artikel{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tag" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1.035 0 0 0  0 0 1.15 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.06" exponent=".72"/><feFuncG type="gamma" amplitude="1.06" exponent=".72"/><feFuncB type="gamma" amplitude="1.06" exponent=".72"/></feComponentTransfer></filter></svg>
 <div id="app">
-<div id="fotos"></div>
+<div id="fotos"></div><div id="mini" aria-label="Fotos klein"></div><div id="mass"></div>
 <div id="pult"><h1>Küche in Farbe</h1><div id="kopf"><p id="satz" aria-live="polite"></p><button id="summe" aria-label="Materialkosten aufschlüsseln"><small>Material ca.</small><b></b></button></div>
 <div id="tabs" role="tablist"><button role="tab" data-t="farbe">Fronten</button><button role="tab" data-t="griffe">Griffe</button><button role="tab" data-t="boden">Boden</button><button role="tab" data-t="spuele">Spüle</button><button role="tab" data-t="hahn">Hahn</button><button role="tab" data-t="ideen">Vorschläge</button><button role="tab" data-t="einkauf"><span class="lang">Kosten</span><b class="kurz"></b></button></div>
 <div id="felder"><section class="feld" id="f-farbe"><div class="chips" id="teile"></div><div class="toepfe" id="farben"></div></section>
@@ -111,7 +126,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 10px}
 <section class="feld" id="f-spuele"><div class="metall foto" id="spuelen"></div></section>
 <section class="feld" id="f-hahn"><div class="metall foto" id="haehne"></div></section>
 <section class="feld" id="f-ideen"><div class="gem" id="vorlagen"></div><p id="mitmachen">Dein Vorschlag fehlt? Stell dir deine Küche zusammen und tippe auf „Teilen“.</p></section>
-<section class="feld" id="f-einkauf"><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
+<section class="feld" id="f-einkauf"><p id="satz2"></p><div id="gesamt"></div><ul id="korb"></ul><p id="hinweis"></p></section></div>
 <div id="artikel"></div>
 <div id="leiste"><button class="rund" id="b-gross" aria-label="Fotos öffnen und zoomen" title="Fotos öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="rund" id="b-vgl" aria-pressed="false" aria-label="Vorher und Nachher vergleichen" title="Vorher und Nachher vergleichen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button class="rund" id="b-tag" aria-pressed="false" aria-label="Tageslicht" title="Tageslicht"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button><button class="rund" id="b-rueck" aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><div id="tun"><button class="btn" id="wuerfel" title="Würfeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg><span>Würfeln</span></button><button class="btn" id="teilen" title="Teilen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Teilen</span></button></div></div></div>
 </div>
@@ -174,11 +189,21 @@ async function male(cv,s,v,breite=KLEIN(v)){
     x.globalCompositeOperation='source-over';for(const[n,k]of oben)x.drawImage(im[n+'.webp'],...v.e[k])}}
 // Fotos aufbauen
 $('fotos').innerHTML=ANSICHTEN.map((v,i)=>`<div class="buehne" data-v="${i}"><div class="farbbild"><canvas class="unten" role="img" aria-label="${v.name} mit der gewählten Kombination"></canvas><canvas class="neu" aria-hidden="true"></canvas><canvas class="schein" aria-hidden="true"></canvas><canvas class="alt" aria-hidden="true"></canvas></div><div class="griff"></div><span class="wort" style="left:8px">Vorher</span><span class="wort" style="right:8px">Nachher</span>${v.punkte.map(([t,x,y])=>{const[l,o,b,h]=feld(v);return`<button class="punkt" data-p="${t}" style="left:${(x-l)/b*100}%;top:${(y-o)/h*100}%" aria-label="${t==='boden'?'Boden':name(TEILE,t)} ändern"></button>`}).join('')}<button class="auf" data-v="${i}" aria-label="${v.name} öffnen und zoomen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button></div>`).join('');
+// Kleine Fotos oben, sobald die großen aus dem Bild gescrollt sind
+$('mini').innerHTML=ANSICHTEN.map((v,i)=>`<button data-v="${i}" aria-label="${v.name} öffnen und zoomen"><canvas></canvas></button>`).join('');
+const klebt=()=>$('fotos').offsetTop+$('fotos').offsetHeight+10-$('mini').offsetHeight;
+function rolle(){$('mini').classList.toggle('an',!istQuer.matches&&scrollY>=klebt()-1)}
+const nachOben=(y,sanft)=>{if(!istQuer.matches)scrollTo({top:y,behavior:sanft&&!ruhig.matches?'smooth':'instant'})};
+addEventListener('scroll',rolle,{passive:true});
+const verkleinere=vonNeu=>ANSICHTEN.forEach((v,i)=>{const q=v.c(vonNeu?'neu':'unten'),c=$('mini').children[i].firstChild,b=Math.min(q.width,420);c.width=b;c.height=Math.round(b*q.height/q.width);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(q,0,0,c.width,c.height)});
+$('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lAuf(+b.dataset.v)});
 ANSICHTEN.forEach((v,i)=>{v.el=$('fotos').children[i];v.c=n=>v.el.querySelector('.'+n)});
 // Größe: alle Aufteilungen in Reihen durchrechnen und die nehmen, bei der die Fotos am größten sind
-function passe(){const W=innerWidth,H=innerHeight,quer=matchMedia('(min-width:640px) and (min-aspect-ratio:1/1)').matches,s=getComputedStyle($('app')),px=n=>parseFloat(s[n])||0,gap=8,n=ANSICHTEN.length;
+const istQuer=matchMedia('(min-width:640px) and (min-aspect-ratio:1/1)');
+function passe(){const quer=istQuer.matches,W=document.documentElement.clientWidth,H=quer?innerHeight:$('mass').offsetHeight,s=getComputedStyle($('app')),px=n=>parseFloat(s[n])||0,gap=8,n=ANSICHTEN.length;
   let b=W-px('paddingLeft')-px('paddingRight'),h=H-px('paddingTop')-px('paddingBottom');const v=ANSICHTEN.map(v=>feld(v)[2]/feld(v)[3]);
-  if(quer)b-=$('pult').offsetWidth+px('columnGap');else h-=Math.max(318,Math.min(H*.42,400))+px('rowGap');
+  if(quer)b-=$('pult').offsetWidth+px('columnGap');else{h=H*.53;
+    const m=Math.min(150,(W-16-6*(n-1))/v.reduce((a,x)=>a+x,0));document.documentElement.style.setProperty('--mini',Math.floor(m)+12+'px');[...$('mini').children].forEach((e,i)=>e.style.width=Math.floor(m*v[i])+'px')}
   let best=null;
   for(let m=0;m<1<<(n-1);m++){const reihen=[[0]];for(let i=1;i<n;i++)m>>(i-1)&1?reihen.push([i]):reihen.at(-1).push(i);
     // Breite x: Summe der Reihenhöhen (x - Lücken) / Seitenverhältnis muss in h passen
@@ -187,11 +212,11 @@ function passe(){const W=innerWidth,H=innerHeight,quer=matchMedia('(min-width:64
     const klein=Math.min(...reihen.flatMap((r,k)=>r.map(i=>hs[k]*hs[k]*v[i]))),flaeche=hs.reduce((a,y,k)=>a+y*y*S[k],0),wert=flaeche+4*klein;
     if(!best||wert>best.wert)best={wert,x,reihen,hs}}
   if(!best)return;$('fotos').style.width=Math.ceil(best.x)+'px';
-  best.reihen.forEach((r,k)=>r.forEach(i=>{const e=ANSICHTEN[i].el.style;e.width=Math.floor(best.hs[k]*v[i])+'px';e.height=Math.floor(best.hs[k])+'px'}))}
+  best.reihen.forEach((r,k)=>r.forEach(i=>{const e=ANSICHTEN[i].el.style;e.width=Math.floor(best.hs[k]*v[i])+'px';e.height=Math.floor(best.hs[k])+'px'}));rolle()}
 const mitte=(v,k)=>{const e=v.e[k],f=feld(v);return e?[(e[0]+e[2]/2-f[0])/f[2],(e[1]+e[3]/2-f[1])/f[3]]:[.5,.5]};
 function fertig(){for(const{w,v}of laufend.splice(0)){w?.cancel();const u=v.c('unten'),n=v.c('neu');u.width=n.width;u.height=n.height;u.getContext('2d').drawImage(n,0,0);n.style.visibility='hidden'}}
 async function bild(k){const n=++lauf;try{const erst=!gezeigt,f=await Promise.all(ANSICHTEN.map(v=>male(v.c(erst?'unten':'neu'),z,v)));if(n!==lauf)return;
-    fertig();f.forEach(x=>x());gezeigt=true;if(erst)return;
+    fertig();f.forEach(x=>x());verkleinere(!erst);gezeigt=true;if(erst)return;
     laufend=ANSICHTEN.map(v=>({v,w:null}));if(ruhig.matches)return fertig();
     for(const l of laufend){const{v}=l,r=v.el.getBoundingClientRect(),[a,b]=k?mitte(v,k):[.5,.55],p=`${a*r.width}px ${b*r.height}px`,R=Math.hypot(r.width,r.height)*1.5;v.c('neu').style.visibility='visible';
       l.w=v.c('neu').animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${R}px at ${p})`}],{duration:750,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'})}
@@ -247,7 +272,7 @@ function zeichne(){
   $('vorlagen').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',gleich(vorlagen[i].z,z)));
   artikel();korb();
   $('b-rueck').disabled=!alt.length;
-  $('b-tag').setAttribute('aria-pressed',tag);$('b-vgl').setAttribute('aria-pressed',vgl);$('fotos').classList.toggle('tag',tag);$('fotos').classList.toggle('vgl',vgl);
+  $('b-tag').setAttribute('aria-pressed',tag);$('b-vgl').setAttribute('aria-pressed',vgl);$('fotos').classList.toggle('tag',tag);$('mini').classList.toggle('tag',tag);$('satz2').textContent=$('satz').textContent;$('fotos').classList.toggle('vgl',vgl);
   schreib('kueche4-stand',z)}
 const behalte=f=>{const a=document.activeElement,p=a?.parentElement?.id,k=a?.dataset?.k;f();if(p&&k)$(p)?.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
 const benutzt=()=>$('fotos').classList.add('benutzt');
@@ -255,7 +280,8 @@ const aendere=(f,punkt)=>{const v=kopie(z);z=kopie(z);f();if(gleich(v,z))return;
 const klick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)f(+b.dataset.k)});
 const ort=()=>auswahl.length===1?'front-'+auswahl[0]:gruppe()==='Alle oben'?'front-o2':'front-spuele';
 klick('teile',i=>{auswahl=[...(i<GRUPPEN.length?GRUPPEN[i][1]:[TEILE[i-GRUPPEN.length][0]])];benutzt();behalte(zeichne);leuchte()});
-klick('farben',i=>aendere(()=>auswahl.forEach(t=>z.f[t]=FARBEN[i][0]),ort()));
+// Eine mitgestrichene Sockelleiste geht mit, wenn alle unteren Schränke die Farbe wechseln
+klick('farben',i=>aendere(()=>{const mit=z.f.sockel!=='original'&&z.f.sockel===z.f.spuele&&UNTEN.every(t=>auswahl.includes(t));auswahl.forEach(t=>z.f[t]=FARBEN[i][0]);if(mit)z.f.sockel=FARBEN[i][0]},ort()));
 klick('griffe',i=>aendere(()=>z.g=GRIFFE[i][0],'front-schub'));
 klick('boeden',i=>aendere(()=>z.b=BOEDEN[i][0],'boden'));
 klick('spuelen',i=>aendere(()=>z.s=SPUELEN[i][0],'spuele'));klick('haehne',i=>aendere(()=>z.h=HAEHNE[i][0],'hahn'));
@@ -286,11 +312,11 @@ for(const n of['pointerup','pointercancel'])lF.addEventListener(n,e=>{if(!finger
   if(lS<=1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&t-lStart[2]<600)return lZeig(lNr+(dx<0?1:-1));
   if(lWeg<8){if(t-lTipp<320){lTipp=0;lZoom(lS>1.05?1:2.8,e.clientX,e.clientY)}else lTipp=t}});
 addEventListener('keydown',e=>{if(!lOffen())return;const f={Escape:()=>history.back(),ArrowRight:()=>lZeig(lNr+1),ArrowLeft:()=>lZeig(lNr-1),'+':()=>lZoom(lS*1.6),'-':()=>lZoom(lS/1.6),0:()=>lZoom(1)}[e.key];if(f){e.preventDefault();f()}});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(tab==='ideen')zeigVorlagen()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;zeichne();$('felder').scrollTop=0;if(scrollY>klebt())nachOben(klebt());if(tab==='ideen')zeigVorlagen()}});
 $('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...$('tabs').children],n=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];n.focus();n.click()});
 $('b-rueck').onclick=()=>{if(alt.length){z=alt.pop();zeichne();bild()}};
 $('b-tag').onclick=()=>{tag=!tag;zeichne();if(tab==='ideen')zeigVorlagen();toast(tag?'Tageslicht, angenähert':'Licht wie auf dem Foto')};
-$('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('fotos').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
+$('b-vgl').onclick=()=>{vgl=!vgl;zeichne();if(vgl)nachOben(0,true);if(vgl&&!ruhig.matches){const t0=performance.now(),s=t=>{const p=Math.min(1,(t-t0)/900);if(!vgl||zieht)return;$('fotos').style.setProperty('--x',100-50*(1-(1-p)**3)+'%');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}};
 $('wuerfel').onclick=()=>{let n;do{const[u,o]=wahl(PAARE);n=mach(u,o,wahl(BOEDEN.slice(1))[0],wahl(GRIFFE)[0]);[n.s,n.h]=wahl(BECKEN)}while(gleich(n,z));aendere(()=>z=n,wahl(['front-o2','front-spuele','boden']))};
 const adresse=n=>(location.hostname.endsWith('github.io')?location.origin+location.pathname:SEITE)+'#'+code(z)+(n?'&von='+encodeURIComponent(n):'');
 const sName=()=>{const n=$('s-name').value.trim().slice(0,24);schreib('kueche4-name',n);return n},sText=n=>(n?n+': ':'')+'So würde ich die Küche machen: '+$('satz').textContent;
@@ -312,7 +338,7 @@ $('fotos').addEventListener('pointerdown',e=>{const b=e.target.closest('.buehne'
 $('fotos').addEventListener('pointermove',e=>{if(zieht)zieh(e)});for(const n of['pointerup','pointercancel'])$('fotos').addEventListener(n,()=>zieht=null);
 const p1=document.createElement('canvas');p1.width=p1.height=1;const pg=p1.getContext('2d',{willReadFrequently:true});
 const trifft=async(v,k,datei,x,y)=>{if(!v.e[k])return false;const[l,o,b,h]=v.e[k];if(x<l||y<o||x>=l+b||y>=o+h)return false;const i=await lade(v.ordner+datei);pg.clearRect(0,0,1,1);pg.drawImage(i,l-x,o-y);return pg.getImageData(0,0,1,1).data[3]>90};
-const oeffne=(t,s)=>{tab=t;if(s)auswahl=[s];benutzt();zeichne();if(s)leuchte();const b=$('teile').querySelector('[aria-pressed=true]');if(t==='farbe'&&b){const c=$('teile');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}};
+const oeffne=(t,s)=>{if($('mass').offsetHeight-$('fotos').offsetHeight<320)nachOben(klebt(),true);tab=t;if(s)auswahl=[s];benutzt();zeichne();if(s)leuchte();const b=$('teile').querySelector('[aria-pressed=true]');if(t==='farbe'&&b){const c=$('teile');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}};
 $('fotos').addEventListener('click',async e=>{if(vgl)return;const el=e.target.closest('.buehne');if(!el)return;const lu=e.target.closest('.auf');if(lu)return lAuf(+lu.dataset.v);const p=e.target.closest('.punkt')?.dataset.p;if(p)return p==='boden'?oeffne('boden'):oeffne('farbe',p);
   const v=ANSICHTEN[el.dataset.v],r=el.getBoundingClientRect(),f=feld(v),x=(e.clientX-r.left)/r.width*f[2]+f[0],y=(e.clientY-r.top)/r.height*f[3]+f[1];
   try{if(z.h==='alt'?await trifft(v,'hahn-alt','hahn-alt.webp',x,y):await trifft(v,'hahn','hahn-'+z.h+'.webp',x,y))return oeffne('hahn');if(await trifft(v,'spuele','spuele-'+SPUELEN.at(-1)[0]+'.webp',x,y))return oeffne('spuele');if(await trifft(v,'griffe-schwarz','griffe-schwarz.webp',x,y))return oeffne('griffe');
